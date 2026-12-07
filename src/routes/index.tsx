@@ -2,10 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import heroRoofs from "@/assets/hero-roofs.jpg";
 import scrollPalace from "@/assets/scroll-palace.jpg";
-import tilePalace from "@/assets/tile-palace.jpg";
-import tileCourt from "@/assets/tile-court.jpg";
-import tileClue from "@/assets/tile-clue.jpg";
-import tilePower from "@/assets/tile-power.jpg";
+import tileStory from "@/assets/tile-story.jpg";
 import { SectionLabel } from "@/components/site/SectionLabel";
 import { sitePages } from "@/lib/pages";
 
@@ -29,231 +26,188 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-// Ring geometry in a 100x100 box: three pillars on a circle of radius R around the centre.
-const R = 34;
-const point = (deg: number) => {
-  const a = (deg * Math.PI) / 180;
-  return `${(50 + R * Math.cos(a)).toFixed(2)} ${(50 + R * Math.sin(a)).toFixed(2)}`;
-};
-const ARCS: Array<[number, number]> = [
-  [239, 301],
-  [359, 421],
-  [119, 181],
-];
-
-function Pillar({
-  src,
-  alt,
-  label,
-  className,
-  labelClassName,
-}: {
-  src: string;
-  alt: string;
-  label: string;
-  className: string;
-  labelClassName: string;
-}) {
-  return (
-    <div className={`absolute w-[26%] -translate-x-1/2 -translate-y-1/2 ${className}`}>
-      <div className="aspect-square overflow-hidden rounded-full border border-primary/70 outline-1 outline-offset-4 outline-primary/30">
-        <img
-          src={src}
-          alt={alt}
-          width={320}
-          height={320}
-          className="size-full object-cover"
-        />
-      </div>
-      <p
-        className={`absolute font-display text-xl font-medium whitespace-nowrap text-primary sm:text-2xl lg:text-5xl ${labelClassName}`}
-      >
-        {label}
-      </p>
-    </div>
-  );
-}
+// The three strands the project weaves together, in the document's own terms.
+const PILLARS = [
+  {
+    order: "01",
+    name: "Cung đình",
+    text: "Tự do nhập vai, xây dựng quan hệ hậu cung, tranh sủng, tranh quyền và phát triển câu chuyện cá nhân.",
+  },
+  {
+    order: "02",
+    name: "Phá án",
+    text: "Một hệ thống vụ án xuyên suốt, liên kết với nhau qua những bí mật trong quá khứ và ân oán gia tộc.",
+  },
+  {
+    order: "03",
+    name: "Đấu trí",
+    text: "Tuyến điều tra đối đầu tuyến che giấu sự thật; mỗi nhân vật đều có thể là một mắt xích quan trọng.",
+  },
+] as const;
 
 function Index() {
   return (
     <>
-      {/* 01 — Strategy board */}
+      {/* Opening: title on the left, a moon-gate painting on the right */}
       <section className="relative isolate overflow-hidden">
         <img
           src={heroRoofs}
           alt=""
           width={1792}
           height={1008}
-          fetchPriority="high"
-          className="absolute inset-0 -z-10 size-full object-cover opacity-70"
+          className="absolute inset-0 -z-10 size-full object-cover opacity-60"
         />
-        <div className="absolute inset-0 -z-10 bg-linear-to-b from-background/40 via-background/20 to-background" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-r from-background via-background/70 to-background/30" />
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-linear-to-t from-background to-transparent" />
 
-        <div className="mx-auto max-w-7xl px-5 pt-10 pb-20 lg:px-10 lg:pt-14 lg:pb-28">
-          <SectionLabel en="Tổng kết & phát triển ý tưởng" vi="Bản sơ bộ" />
-
-          <h1 className="mt-10 text-center font-display text-5xl leading-none font-semibold tracking-wide text-gold-soft sm:text-6xl lg:mt-6 lg:text-7xl">
-            Phủ Hách Hòa
-          </h1>
-
-          <div className="relative mx-auto mt-10 aspect-square w-full max-w-[34rem]">
-            <svg viewBox="0 0 100 100" className="absolute inset-0 size-full" aria-hidden>
-              <defs>
-                <marker
-                  id="ring-arrow"
-                  viewBox="0 0 10 10"
-                  refX="7"
-                  refY="5"
-                  markerWidth="5"
-                  markerHeight="5"
-                  orient="auto-start-reverse"
+        <div className="mx-auto max-w-7xl px-5 pt-12 pb-16 lg:px-10 lg:pt-20 lg:pb-24">
+          <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-10">
+            <div>
+              <SectionLabel en="Tổng kết & phát triển ý tưởng" vi="Bản sơ bộ 1" />
+              <h1 className="mt-8 font-display text-7xl leading-[0.92] font-medium text-foreground sm:text-8xl lg:text-9xl">
+                Phủ
+                <span className="block pl-[0.6em] text-gold-soft italic">Hách Hòa</span>
+              </h1>
+              <p className="mt-10 max-w-md text-base leading-relaxed text-foreground/85 sm:text-lg">
+                Định hướng xây dựng cốt truyện, cơ chế vận hành, hệ thống phá án và tương tác giữa
+                người chơi.
+              </p>
+              <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+                <Link
+                  to="/dinh-huong"
+                  className="inline-flex items-center gap-3 bg-primary px-7 py-3.5 text-xs tracking-[0.28em] text-primary-foreground uppercase transition-colors hover:bg-gold-soft"
                 >
-                  <path d="M1 1 L8 5 L1 9" fill="none" className="stroke-primary" strokeWidth="1.4" />
-                </marker>
-              </defs>
-              <circle
-                cx="50"
-                cy="50"
-                r={R + 5}
-                fill="none"
-                className="stroke-primary/35"
-                strokeWidth="0.25"
-                strokeDasharray="0.8 1"
+                  Bắt đầu đọc
+                  <ArrowRight className="size-4" aria-hidden />
+                </Link>
+                <Link
+                  to="/"
+                  hash="muc-luc"
+                  className="border-b border-primary/60 pb-1 text-xs tracking-[0.28em] text-primary uppercase transition-colors hover:text-gold-soft"
+                >
+                  Xem mục lục
+                </Link>
+              </div>
+            </div>
+
+            <div className="relative mx-auto w-full max-w-[17rem] sm:max-w-xs lg:max-w-sm">
+              <div
+                aria-hidden
+                className="absolute inset-0 translate-x-4 -translate-y-4 rounded-t-full border border-primary/50"
               />
-              {ARCS.map(([from, to]) => (
-                <path
-                  key={from}
-                  d={`M ${point(from)} A ${R} ${R} 0 0 1 ${point(to)}`}
-                  fill="none"
-                  className="stroke-primary"
-                  strokeWidth="0.5"
-                  markerStart="url(#ring-arrow)"
-                  markerEnd="url(#ring-arrow)"
-                />
-              ))}
-            </svg>
-
-            <Pillar
-              src={tileCourt}
-              alt="Tranh lụa cổ vẽ các phi tần trong hậu cung"
-              label="Cung đình"
-              className="top-[33%] left-[20.6%]"
-              labelClassName="bottom-full left-1/2 mb-3 -translate-x-1/2 lg:top-1/2 lg:right-full lg:bottom-auto lg:left-auto lg:mr-8 lg:mb-0 lg:translate-x-0 lg:-translate-y-1/2"
-            />
-            <Pillar
-              src={tileClue}
-              alt="Tranh lụa cổ vẽ cung nhân cầm đèn lồng trong đêm"
-              label="Phá án"
-              className="top-[33%] left-[79.4%]"
-              labelClassName="bottom-full left-1/2 mb-3 -translate-x-1/2 lg:top-1/2 lg:bottom-auto lg:left-full lg:mb-0 lg:ml-8 lg:translate-x-0 lg:-translate-y-1/2"
-            />
-            <Pillar
-              src={tilePower}
-              alt="Tranh lụa cổ vẽ hoàng đế và bá quan"
-              label="Đấu trí"
-              className="top-[84%] left-1/2"
-              labelClassName="top-full left-1/2 mt-3 -translate-x-1/2 lg:mt-5"
-            />
-
-            <div className="absolute top-1/2 left-1/2 w-[25%] -translate-x-1/2 -translate-y-1/2">
-              <div className="relative aspect-square overflow-hidden rounded-full border border-primary/70 outline-1 outline-offset-4 outline-primary/30">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-t-full">
                 <img
-                  src={tilePalace}
-                  alt="Tranh lụa cổ vẽ cung điện trong sương"
-                  width={320}
-                  height={320}
+                  src={tileStory}
+                  alt="Tranh lụa cổ vẽ hoàng hậu một mình trong điện vắng"
+                  width={900}
+                  height={1125}
+                  fetchPriority="high"
                   className="size-full object-cover"
                 />
-                <span className="absolute inset-x-0 bottom-0 bg-ink/70 pt-1 pb-2.5 text-center text-[0.5rem] tracking-[0.12em] text-gold-soft uppercase sm:text-[0.65rem]">
-                  Roleplay
-                </span>
               </div>
             </div>
           </div>
 
-          <div className="mx-auto mt-24 max-w-2xl text-center lg:mt-32">
-            <p className="text-base leading-relaxed text-foreground/85 sm:text-lg">
-              Định hướng xây dựng cốt truyện, cơ chế vận hành, hệ thống phá án và tương tác giữa
-              người chơi.
-            </p>
-            <Link
-              to="/dinh-huong"
-              className="mt-8 inline-flex items-center gap-3 border border-primary px-7 py-3 text-xs tracking-[0.28em] text-primary uppercase transition-colors hover:bg-primary hover:text-primary-foreground"
-            >
-              Bắt đầu đọc
-              <ArrowRight className="size-4" aria-hidden />
-            </Link>
-          </div>
+          <ul className="mt-16 grid border-t border-border sm:grid-cols-3 lg:mt-24">
+            {PILLARS.map((pillar) => (
+              <li
+                key={pillar.order}
+                className="border-b border-border py-7 sm:border-b-0 sm:border-l sm:px-7 sm:first:border-l-0 sm:first:pl-0"
+              >
+                <p className="text-xs tracking-[0.3em] text-primary">{pillar.order}</p>
+                <p className="mt-3 font-display text-4xl font-medium text-gold-soft">
+                  {pillar.name}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{pillar.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* 02 — Scroll */}
-      <section className="border-y border-border bg-panel">
-        <div className="mx-auto max-w-7xl px-5 pt-10 lg:px-10 lg:pt-14">
-          <SectionLabel en="Nguồn cảm hứng" vi="Cung triều · Phá án" />
+      {/* A mounted hand scroll across the full width, with the note pinned over its corner */}
+      <section className="border-y border-border bg-panel pb-16 lg:pb-32">
+        <div className="mx-auto max-w-7xl px-5 pt-12 lg:px-10 lg:pt-16">
+          <SectionLabel en="Nguồn cảm hứng" vi="Tranh cuộn" />
         </div>
-        <div className="mt-10 grid items-center gap-10 pb-16 lg:mt-14 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-0 lg:pb-24">
-          <div className="clip-scroll aspect-[16/10] overflow-hidden lg:aspect-[16/9]">
-            <img
-              src={scrollPalace}
-              alt="Tranh cuộn cổ vẽ phi tần và quan lại quây quần trong ngự hoa viên"
-              width={1904}
-              height={816}
-              loading="lazy"
-              className="size-full object-cover"
-            />
+        <div className="relative mt-10 lg:mt-14">
+          <div className="border-y border-primary/50 py-2">
+            <div className="aspect-[16/9] sm:aspect-[21/9] lg:aspect-[3/1]">
+              <img
+                src={scrollPalace}
+                alt="Tranh cuộn cổ vẽ phi tần và quan lại quây quần trong ngự hoa viên"
+                width={1904}
+                height={816}
+                loading="lazy"
+                className="size-full object-cover"
+              />
+            </div>
           </div>
-          <div className="flex items-start justify-center gap-8 px-5 lg:gap-12 lg:px-12">
-            <p className="max-w-[15rem] pt-2 text-sm leading-[2] text-muted-foreground">
+          <div className="relative mx-5 -mt-10 border border-border bg-ink/95 p-7 sm:p-9 lg:absolute lg:right-10 lg:-bottom-20 lg:mx-0 lg:mt-0 lg:max-w-lg">
+            <h2 className="font-display text-4xl leading-tight font-medium text-gold-soft sm:text-5xl">
+              Cung triều <span className="text-primary italic">&amp;</span> phá án
+            </h2>
+            <p className="mt-5 text-sm leading-[1.9] text-muted-foreground">
               Mỗi người đều có câu chuyện riêng, nhưng những câu chuyện ấy có thể giao nhau tại một
               thời điểm nhất định và tạo nên những biến cố không ai lường trước.
             </p>
-            <h2 className="flex flex-col items-center font-display text-6xl leading-[1.05] font-semibold text-gold-soft lg:text-7xl">
-              <span>Cung</span>
-              <span>Triều</span>
-              <span aria-hidden className="py-2 text-3xl text-primary">
-                ·
-              </span>
-              <span>Phá</span>
-              <span>Án</span>
-            </h2>
           </div>
         </div>
       </section>
 
-      {/* 03 — Chapters */}
-      <section className="bg-ink">
-        <div className="mx-auto max-w-7xl px-5 pt-10 pb-12 lg:px-10 lg:pt-14 lg:pb-16">
-          <SectionLabel en="Sáu chương" vi="Mục lục" />
+      {/* Chapter index */}
+      <section id="muc-luc" className="scroll-mt-24 bg-ink">
+        <div className="mx-auto max-w-7xl px-5 pt-12 pb-16 lg:px-10 lg:pt-20 lg:pb-24">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <SectionLabel en="Mục lục" vi="Sáu chương" />
+              <h2 className="mt-6 font-display text-5xl font-medium text-foreground sm:text-6xl">
+                Lần theo <span className="text-gold-soft italic">từng chương</span>
+              </h2>
+            </div>
+          </div>
+
+          <ul className="mt-12 grid gap-px border border-border bg-border md:grid-cols-2">
+            {sitePages.map((page) => (
+              <li key={page.to} className="bg-ink">
+                <Link
+                  to={page.to}
+                  className="group grid h-full grid-cols-[auto_minmax(0,1fr)] items-center gap-6 p-6 transition-colors hover:bg-card sm:gap-8 sm:p-8"
+                >
+                  <div className="aspect-[3/4] w-24 overflow-hidden rounded-t-full sm:w-28">
+                    <img
+                      src={page.image}
+                      alt={page.alt}
+                      width={900}
+                      height={1125}
+                      loading="lazy"
+                      className="size-full object-cover opacity-80 transition duration-700 group-hover:scale-105 group-hover:opacity-100 group-focus-visible:opacity-100"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs tracking-[0.3em] text-primary uppercase">Chương {page.order}</p>
+                    <p className="mt-2 font-display text-3xl leading-tight font-medium text-foreground transition-colors group-hover:text-gold-soft sm:text-4xl">
+                      {page.label}
+                    </p>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                      {page.blurb}
+                    </p>
+                    <span className="mt-4 inline-flex items-center gap-2 text-xs tracking-[0.24em] text-primary uppercase">
+                      Đọc chương
+                      <ArrowRight
+                        className="size-3.5 transition-transform group-hover:translate-x-1"
+                        aria-hidden
+                      />
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
-          {sitePages.map((page) => (
-            <li key={page.to}>
-              <Link to={page.to} className="group relative block overflow-hidden">
-                <div className="aspect-[4/5]">
-                  <img
-                    src={page.image}
-                    alt={page.alt}
-                    width={1152}
-                    height={1440}
-                    loading="lazy"
-                    className="size-full object-cover opacity-75 transition duration-700 group-hover:scale-105 group-hover:opacity-100 group-focus-visible:opacity-100"
-                  />
-                </div>
-                <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink via-ink/80 to-transparent px-3 pt-12 pb-5 text-center">
-                  <span className="block text-[0.65rem] tracking-[0.3em] text-primary">
-                    {page.order}
-                  </span>
-                  <span className="mt-1 block font-display text-2xl text-foreground transition-colors group-hover:text-gold-soft">
-                    {page.label}
-                  </span>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <div className="mx-auto max-w-3xl px-5 py-20 text-center lg:py-28">
-          <p className="font-display text-2xl leading-relaxed text-foreground/90 italic sm:text-3xl">
+
+        <div className="border-t border-border">
+          <p className="mx-auto max-w-3xl px-5 py-20 text-center font-display text-2xl leading-relaxed text-foreground/90 italic sm:text-3xl lg:py-28">
             Người điều tra phải tìm cách bóc tách sự thật, hung thủ phải tìm cách bảo vệ bí mật, nhân
             chứng phải lựa chọn giữa việc nói ra và tiếp tục im lặng, còn những người nắm giữ quyền
             lực phải quyết định sự thật nào được phép tồn tại.

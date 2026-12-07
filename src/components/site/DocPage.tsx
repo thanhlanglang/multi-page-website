@@ -17,7 +17,7 @@ export function DocPage({ to, sections }: { to: SitePath; sections: DocSection[]
   return (
     <article>
       <header className="border-b border-border bg-panel">
-        <div className="mx-auto grid max-w-7xl items-end gap-10 px-5 pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16 lg:px-10 lg:pt-20">
+        <div className="mx-auto grid max-w-7xl items-end gap-12 px-5 pt-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16 lg:px-10 lg:pt-20">
           <div className="pb-4 lg:pb-20">
             <SectionLabel en={`Chương ${page.order}`} vi={page.label} />
             <h1 className="mt-8 font-display text-4xl leading-[1.1] font-medium text-balance text-gold-soft sm:text-5xl lg:text-6xl">
@@ -27,15 +27,21 @@ export function DocPage({ to, sections }: { to: SitePath; sections: DocSection[]
               {page.blurb}
             </p>
           </div>
-          <div className="clip-scroll aspect-[4/3] overflow-hidden lg:aspect-[5/4]">
-            <img
-              src={page.image}
-              alt={page.alt}
-              width={1024}
-              height={1280}
-              fetchPriority="high"
-              className="size-full object-cover"
+          <div className="relative mx-auto w-full max-w-xs self-end lg:mr-6 lg:max-w-sm">
+            <div
+              aria-hidden
+              className="absolute inset-x-0 top-0 -bottom-px translate-x-3 -translate-y-3 rounded-t-full border border-b-0 border-primary/50"
             />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-t-full">
+              <img
+                src={page.image}
+                alt={page.alt}
+                width={900}
+                height={1125}
+                fetchPriority="high"
+                className="size-full object-cover"
+              />
+            </div>
           </div>
         </div>
       </header>

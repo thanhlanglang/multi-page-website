@@ -141,14 +141,6 @@ function RootComponent() {
         </main>
         <SiteFooter />
       </div>
-      {/* Wavy scroll-top edge shared by every image that uses the clip-scroll utility. */}
-      <svg aria-hidden width="0" height="0" className="absolute">
-        <defs>
-          <clipPath id="scroll-wave" clipPathUnits="objectBoundingBox">
-            <path d="M0,0.13 C0.16,0.2 0.3,0.02 0.5,0.02 C0.7,0.02 0.82,0.15 1,0.07 L1,1 L0,1 Z" />
-          </clipPath>
-        </defs>
-      </svg>
     </QueryClientProvider>
   );
 }

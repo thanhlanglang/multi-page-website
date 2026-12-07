@@ -179,16 +179,11 @@
   }
 }
 
-/* Wide-tracked uppercase caption used above every section, as on the reference boards. */
+/* Wide-tracked uppercase caption used above every section. */
 @utility label-caps {
   font-family: var(--font-sans);
   font-size: 0.72rem;
   letter-spacing: 0.32em;
   text-transform: uppercase;
   color: var(--color-primary);
-}
-
-/* Wavy top edge of a hand scroll; the clip path is defined once in __root.tsx. */
-@utility clip-scroll {
-  clip-path: url(#scroll-wave);
 }
