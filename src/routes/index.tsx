@@ -4,6 +4,7 @@ import heroRoofs from "@/assets/hero-roofs.jpg";
 import scrollPalace from "@/assets/scroll-palace.jpg";
 import tileStory from "@/assets/tile-story.jpg";
 import tileClue from "@/assets/tile-clue.jpg";
+import { EdictScroll } from "@/components/site/EdictScroll";
 import { PaintingFrame } from "@/components/site/PaintingFrame";
 import { SectionLabel } from "@/components/site/SectionLabel";
 import { sitePages } from "@/lib/pages";
@@ -101,20 +102,36 @@ function Index() {
             />
           </div>
 
-          <ul className="mt-16 grid border-t border-border sm:grid-cols-3 lg:mt-24">
-            {PILLARS.map((pillar) => (
-              <li
-                key={pillar.order}
-                className="border-b border-border py-7 sm:border-b-0 sm:border-l sm:px-7 sm:first:border-l-0 sm:first:pl-0"
-              >
-                <p className="text-xs tracking-[0.3em] text-primary">{pillar.order}</p>
-                <p className="mt-3 font-display text-4xl font-medium text-gold-soft">
-                  {pillar.name}
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{pillar.text}</p>
-              </li>
-            ))}
-          </ul>
+        </div>
+      </section>
+
+      {/* The project's three strands, written out as an edict on ruled silk */}
+      <section className="bg-background">
+        <div className="mx-auto max-w-6xl px-5 pt-4 pb-20 lg:px-10 lg:pb-28">
+          <EdictScroll slip="Phủ Hách Hòa · Bản sơ bộ 1" seal={["Hách", "Hòa"]}>
+            <p className="text-xs tracking-[0.32em] uppercase">Chiếu thư</p>
+            <h2 className="mt-4 max-w-2xl font-display text-4xl leading-tight font-semibold sm:text-5xl">
+              Cung triều, trinh thám, phá án và đấu trí
+            </h2>
+            <p className="mt-6 max-w-2xl text-base leading-[1.9]">
+              Phủ Hách Hòa sẽ được xây dựng theo mô hình roleplay cung triều kết hợp trinh thám, phá
+              án và đấu trí giữa các tuyến nhân vật.
+            </p>
+            <ul className="mt-10 grid border-y border-silk-foreground/50 sm:grid-cols-3">
+              {PILLARS.map((pillar) => (
+                <li
+                  key={pillar.order}
+                  className="border-b border-silk-foreground/30 py-6 last:border-b-0 sm:border-b-0 sm:border-l sm:px-6 sm:first:border-l-0 sm:first:pl-0 sm:last:pr-0"
+                >
+                  <p className="text-xs tracking-[0.3em]">{pillar.order}</p>
+                  <p className="mt-2 font-display text-3xl font-semibold">{pillar.name}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-silk-foreground/80">
+                    {pillar.text}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </EdictScroll>
         </div>
       </section>
 
