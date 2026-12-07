@@ -1,0 +1,11 @@
+import type { DocSection } from "./types";
+
+export const section05: DocSection = {
+  "roman": "V",
+  "title": "Cấu trúc phát triển vụ án và cơ chế đấu trí giữa hai phe",
+  "paragraphs": [
+    "Mỗi vụ án trong Phủ Hách Hòa sẽ được xây dựng dựa trên sự tồn tại của ít nhất hai tuyến đối lập, bao gồm tuyến điều tra và tuyến che giấu sự thật. Tuyến điều tra có nhiệm vụ tìm kiếm chứng cứ, xác minh lời khai, tìm ra những người liên quan và từng bước xác định chân tướng. Tuyến che giấu sự thật sẽ bao gồm hung thủ, đồng phạm hoặc những người có lợi ích gắn liền với việc vụ án không bị phanh phui. Người chơi thuộc tuyến này sẽ biết trước một phần hoặc toàn bộ sự thật tùy theo vai trò được giao, từ đó chủ động đưa ra những hành động nhằm bảo vệ bản thân, bảo vệ đồng minh hoặc ngăn cản quá trình điều tra.",
+    "Chẳng hạn, nếu A là người điều tra, B là nhân chứng và C là hung thủ, quản trị viên sẽ cung cấp cho C thông tin rằng nhân vật của họ chính là người gây ra vụ án. C có thể lựa chọn cách tạo chứng cứ ngoại phạm, tìm cách thuyết phục nhân chứng giữ im lặng, tiêu hủy vật chứng, chuyển hướng nghi ngờ sang một nhân vật khác hoặc lợi dụng quyền lực để gây áp lực lên người điều tra. Trong khi đó, A phải chủ động thu thập thông tin, đối chiếu các lời khai và tìm kiếm những chứng cứ đủ sức chứng minh C có liên quan. B có thể là người nắm giữ manh mối quan trọng nhưng không nhất thiết phải biết toàn bộ sự thật. Bên cạnh đó, quản trị viên có thể tạo thêm những NPC như cung nhân, thái giám, thị vệ, thái y hoặc quan viên để cung cấp thông tin, làm chứng hoặc tạo ra các tình huống phát sinh. Các NPC này sẽ được sử dụng như công cụ điều phối câu chuyện, giúp vụ án có thêm chiều sâu mà không cần tất cả tình tiết đều phụ thuộc vào người chơi.",
+    "Một nguyên tắc quan trọng là hung thủ không được phép tùy ý xóa bỏ mọi manh mối hoặc tự quyết định rằng hành động của mình thành công. Tương tự, người điều tra cũng không thể chỉ cần tuyên bố nghi ngờ một nhân vật là lập tức có thể kết luận người đó có tội. Mọi hành động điều tra, che giấu, tiêu hủy chứng cứ hoặc tác động đến nhân chứng đều phải được quản trị viên ghi nhận và xử lý dựa trên kịch bản, điều kiện nhiệm vụ và diễn biến roleplay."
+  ]
+};

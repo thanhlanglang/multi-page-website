@@ -1,0 +1,12 @@
+import type { DocSection } from "./types";
+
+export const section07: DocSection = {
+  "roman": "VII",
+  "title": "Hệ thống điều tra, đề cử điều tra và tìm kiếm tâm phúc",
+  "paragraphs": [
+    "Để người chơi không chỉ phụ thuộc vào những nhiệm vụ được quản trị viên giao, Phủ Hách Hòa có thể xây dựng một cơ chế điều tra chủ động. Theo đó, người chơi có quyền gửi đề cử điều tra hoặc trực tiếp đưa ra yêu cầu điều tra một địa điểm, nhân vật hay sự kiện mà mình nghi ngờ. Tuy nhiên, để một yêu cầu được hệ thống chấp nhận, người chơi cần có cơ sở hợp lý thông qua roleplay, tức là nhân vật phải thực sự thực hiện một đoạn hành động điều tra, hỏi cung, tìm kiếm hoặc thu thập thông tin trước khi gửi yêu cầu.",
+    "Ví dụ, nhân vật A nghi ngờ một cung nhân từng xuất hiện gần hiện trường án mạng. A cần role một đoạn đến nơi ở của cung nhân, hỏi thăm những người liên quan hoặc tìm kiếm dấu vết tại địa điểm đó. Sau khi hoàn thành, A có thể gửi yêu cầu điều tra cho quản trị viên, trong đó nêu rõ địa điểm muốn kiểm tra, mục đích điều tra và những thông tin mà nhân vật đang có. Quản trị viên sẽ căn cứ vào kịch bản đã thiết lập để trả kết quả tương ứng. Kết quả có thể là tìm được một vật chứng, phát hiện dấu hiệu bất thường, không thu được thông tin, phát hiện một manh mối mới hoặc thậm chí là gặp phải một tình huống nguy hiểm.",
+    "Ngoài việc điều tra địa điểm, người chơi có thể tìm kiếm và xây dựng mạng lưới tâm phúc. Những nhân vật có địa vị cao có thể thông qua roleplay để thu phục cung nhân, thái giám, thị vệ, thái y hoặc những người có khả năng cung cấp thông tin. Tuy nhiên, việc tìm kiếm tâm phúc cần có quá trình tiếp xúc và điều kiện phù hợp, không thể chỉ đơn giản tuyên bố rằng nhân vật của mình đã có một mạng lưới thuộc hạ đông đảo. Tâm phúc có thể đảm nhận những nhiệm vụ như dò la tin tức, theo dõi một nhân vật, truyền tin, tìm kiếm vật chứng hoặc xác minh một lời khai. Tuy nhiên, mỗi tâm phúc cũng nên có giới hạn về năng lực và mức độ trung thành, bởi họ có thể bị mua chuộc, đe dọa hoặc phản bội nếu tình huống trong cốt truyện cho phép.",
+    "Một cơ chế bổ trợ có thể được đưa vào là quyền điều tra đặc biệt. Đây là phần thưởng dành cho người chơi có đóng góp đáng kể trong các vụ án, chẳng hạn như một lần nhận được kết quả xác minh có độ chính xác tuyệt đối đối với một thông tin cụ thể, một lần được phép điều tra địa điểm vốn đang bị phong tỏa hoặc một lần được tiếp cận hồ sơ mật. Quyền lợi này nên có số lượng giới hạn và được sử dụng theo từng vụ án để giữ giá trị của phần thưởng."
+  ]
+};

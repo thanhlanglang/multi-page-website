@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Content pages are listed once in `src/lib/pages.ts`; header, footer, home tiles and prev/next read it. Why: adding a page means one entry plus one route file.
+- Document text lives in `src/content/sectionNN.ts`, one file per section, imported only by the route that shows it. Why: keeps each page's bundle to its own text.
+- Content routes render through `src/components/site/DocPage.tsx` and set head() with `pageHead` from `src/lib/seo.ts`. Why: one layout and one metadata shape for every chapter.
+- The site has a single dark theme defined in `:root` of `src/styles.css`; components use tokens only. Why: the look follows one reference board, no light mode.

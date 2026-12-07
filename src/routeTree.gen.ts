@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CotTruyenRouteImport } from './routes/cot-truyen'
+import { Route as DinhHuongRouteImport } from './routes/dinh-huong'
+import { Route as ManhMoiRouteImport } from './routes/manh-moi'
+import { Route as NguoiChoiRouteImport } from './routes/nguoi-choi'
+import { Route as QuyenLucRouteImport } from './routes/quyen-luc'
+import { Route as VanHanhRouteImport } from './routes/van-hanh'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CotTruyenRoute = CotTruyenRouteImport.update({
+  id: '/cot-truyen',
+  path: '/cot-truyen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DinhHuongRoute = DinhHuongRouteImport.update({
+  id: '/dinh-huong',
+  path: '/dinh-huong',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ManhMoiRoute = ManhMoiRouteImport.update({
+  id: '/manh-moi',
+  path: '/manh-moi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NguoiChoiRoute = NguoiChoiRouteImport.update({
+  id: '/nguoi-choi',
+  path: '/nguoi-choi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuyenLucRoute = QuyenLucRouteImport.update({
+  id: '/quyen-luc',
+  path: '/quyen-luc',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VanHanhRoute = VanHanhRouteImport.update({
+  id: '/van-hanh',
+  path: '/van-hanh',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cot-truyen': typeof CotTruyenRoute
+  '/dinh-huong': typeof DinhHuongRoute
+  '/manh-moi': typeof ManhMoiRoute
+  '/nguoi-choi': typeof NguoiChoiRoute
+  '/quyen-luc': typeof QuyenLucRoute
+  '/van-hanh': typeof VanHanhRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cot-truyen': typeof CotTruyenRoute
+  '/dinh-huong': typeof DinhHuongRoute
+  '/manh-moi': typeof ManhMoiRoute
+  '/nguoi-choi': typeof NguoiChoiRoute
+  '/quyen-luc': typeof QuyenLucRoute
+  '/van-hanh': typeof VanHanhRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cot-truyen': typeof CotTruyenRoute
+  '/dinh-huong': typeof DinhHuongRoute
+  '/manh-moi': typeof ManhMoiRoute
+  '/nguoi-choi': typeof NguoiChoiRoute
+  '/quyen-luc': typeof QuyenLucRoute
+  '/van-hanh': typeof VanHanhRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/cot-truyen'
+    | '/dinh-huong'
+    | '/manh-moi'
+    | '/nguoi-choi'
+    | '/quyen-luc'
+    | '/van-hanh'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/cot-truyen'
+    | '/dinh-huong'
+    | '/manh-moi'
+    | '/nguoi-choi'
+    | '/quyen-luc'
+    | '/van-hanh'
+  id:
+    | '__root__'
+    | '/'
+    | '/cot-truyen'
+    | '/dinh-huong'
+    | '/manh-moi'
+    | '/nguoi-choi'
+    | '/quyen-luc'
+    | '/van-hanh'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CotTruyenRoute: typeof CotTruyenRoute
+  DinhHuongRoute: typeof DinhHuongRoute
+  ManhMoiRoute: typeof ManhMoiRoute
+  NguoiChoiRoute: typeof NguoiChoiRoute
+  QuyenLucRoute: typeof QuyenLucRoute
+  VanHanhRoute: typeof VanHanhRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cot-truyen': {
+      id: '/cot-truyen'
+      path: '/cot-truyen'
+      fullPath: '/cot-truyen'
+      preLoaderRoute: typeof CotTruyenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dinh-huong': {
+      id: '/dinh-huong'
+      path: '/dinh-huong'
+      fullPath: '/dinh-huong'
+      preLoaderRoute: typeof DinhHuongRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/manh-moi': {
+      id: '/manh-moi'
+      path: '/manh-moi'
+      fullPath: '/manh-moi'
+      preLoaderRoute: typeof ManhMoiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nguoi-choi': {
+      id: '/nguoi-choi'
+      path: '/nguoi-choi'
+      fullPath: '/nguoi-choi'
+      preLoaderRoute: typeof NguoiChoiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quyen-luc': {
+      id: '/quyen-luc'
+      path: '/quyen-luc'
+      fullPath: '/quyen-luc'
+      preLoaderRoute: typeof QuyenLucRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/van-hanh': {
+      id: '/van-hanh'
+      path: '/van-hanh'
+      fullPath: '/van-hanh'
+      preLoaderRoute: typeof VanHanhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CotTruyenRoute: CotTruyenRoute,
+  DinhHuongRoute: DinhHuongRoute,
+  ManhMoiRoute: ManhMoiRoute,
+  NguoiChoiRoute: NguoiChoiRoute,
+  QuyenLucRoute: QuyenLucRoute,
+  VanHanhRoute: VanHanhRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
