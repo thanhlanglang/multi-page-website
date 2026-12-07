@@ -3,6 +3,8 @@ import { ArrowRight } from "lucide-react";
 import heroRoofs from "@/assets/hero-roofs.jpg";
 import scrollPalace from "@/assets/scroll-palace.jpg";
 import tileStory from "@/assets/tile-story.jpg";
+import tileClue from "@/assets/tile-clue.jpg";
+import { PaintingFrame } from "@/components/site/PaintingFrame";
 import { SectionLabel } from "@/components/site/SectionLabel";
 import { sitePages } from "@/lib/pages";
 
@@ -48,7 +50,7 @@ const PILLARS = [
 function Index() {
   return (
     <>
-      {/* Opening: title on the left, a moon-gate painting on the right */}
+      {/* Opening: title on the left, a framed painting with a round vignette on the right */}
       <section className="relative isolate overflow-hidden">
         <img
           src={heroRoofs}
@@ -90,22 +92,13 @@ function Index() {
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-[17rem] sm:max-w-xs lg:max-w-sm">
-              <div
-                aria-hidden
-                className="absolute inset-0 translate-x-4 -translate-y-4 rounded-t-full border border-primary/50"
-              />
-              <div className="relative aspect-[3/4] overflow-hidden rounded-t-full">
-                <img
-                  src={tileStory}
-                  alt="Tranh lụa cổ vẽ hoàng hậu một mình trong điện vắng"
-                  width={900}
-                  height={1125}
-                  fetchPriority="high"
-                  className="size-full object-cover"
-                />
-              </div>
-            </div>
+            <PaintingFrame
+              src={tileStory}
+              alt="Tranh lụa cổ vẽ hoàng hậu một mình trong điện vắng"
+              detailSrc={tileClue}
+              detailAlt="Tranh lụa cổ vẽ cung nhân cầm đèn lồng trong đêm"
+              className="mx-auto w-full max-w-xs lg:max-w-sm"
+            />
           </div>
 
           <ul className="mt-16 grid border-t border-border sm:grid-cols-3 lg:mt-24">
@@ -174,7 +167,7 @@ function Index() {
                   to={page.to}
                   className="group grid h-full grid-cols-[auto_minmax(0,1fr)] items-center gap-6 p-6 transition-colors hover:bg-card sm:gap-8 sm:p-8"
                 >
-                  <div className="aspect-[3/4] w-24 overflow-hidden rounded-t-full sm:w-28">
+                  <div className="aspect-square w-24 overflow-hidden rounded-full outline-1 outline-offset-4 outline-primary/40 sm:w-28">
                     <img
                       src={page.image}
                       alt={page.alt}

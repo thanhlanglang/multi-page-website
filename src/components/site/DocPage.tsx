@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { DocSection } from "@/content/types";
 import { sitePages, type SitePath } from "@/lib/pages";
+import { PaintingFrame } from "./PaintingFrame";
 import { SectionLabel } from "./SectionLabel";
 
 // Paragraphs that open with a worked example are set apart as asides.
@@ -17,8 +18,8 @@ export function DocPage({ to, sections }: { to: SitePath; sections: DocSection[]
   return (
     <article>
       <header className="border-b border-border bg-panel">
-        <div className="mx-auto grid max-w-7xl items-end gap-12 px-5 pt-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16 lg:px-10 lg:pt-20">
-          <div className="pb-4 lg:pb-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pt-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16 lg:px-10 lg:pt-20">
+          <div className="lg:pb-16">
             <SectionLabel en={`Chương ${page.order}`} vi={page.label} />
             <h1 className="mt-8 font-display text-4xl leading-[1.1] font-medium text-balance text-gold-soft sm:text-5xl lg:text-6xl">
               {page.title}
@@ -27,22 +28,11 @@ export function DocPage({ to, sections }: { to: SitePath; sections: DocSection[]
               {page.blurb}
             </p>
           </div>
-          <div className="relative mx-auto w-full max-w-xs self-end lg:mr-6 lg:max-w-sm">
-            <div
-              aria-hidden
-              className="absolute inset-x-0 top-0 -bottom-px translate-x-3 -translate-y-3 rounded-t-full border border-b-0 border-primary/50"
-            />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-t-full">
-              <img
-                src={page.image}
-                alt={page.alt}
-                width={900}
-                height={1125}
-                fetchPriority="high"
-                className="size-full object-cover"
-              />
-            </div>
-          </div>
+          <PaintingFrame
+            src={page.image}
+            alt={page.alt}
+            className="mx-auto mb-12 w-full max-w-xs lg:mt-4 lg:mb-16 lg:max-w-sm"
+          />
         </div>
       </header>
 
