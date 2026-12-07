@@ -105,62 +105,52 @@ function Index() {
         </div>
       </section>
 
-      {/* The project's three strands, written out as an edict on ruled silk */}
-      <section className="bg-background">
-        <div className="mx-auto max-w-6xl px-5 pt-4 pb-20 lg:px-10 lg:pb-28">
-          <EdictScroll slip="Phủ Hách Hòa · Bản sơ bộ 1" seal={["Hách", "Hòa"]}>
-            <p className="text-xs tracking-[0.32em] uppercase">Chiếu thư</p>
-            <h2 className="mt-4 max-w-2xl font-display text-4xl leading-tight font-semibold sm:text-5xl">
-              Cung triều, trinh thám, phá án và đấu trí
+      {/* The edict: a hand scroll unrolled from its roller, then the three strands ruled like an old book page */}
+      <section className="overflow-hidden border-y border-border bg-panel pb-16 lg:pb-24">
+        <div className="mx-auto max-w-7xl px-5 pt-12 lg:px-10 lg:pt-16">
+          <SectionLabel en="Chiếu thư" vi="Tranh cuộn" />
+        </div>
+        <div className="mt-10 lg:mt-14">
+          <EdictScroll
+            image={scrollPalace}
+            alt="Tranh cuộn cổ vẽ phi tần và quan lại quây quần trong ngự hoa viên"
+            width={1904}
+            height={816}
+            slip="Phủ Hách Hòa · Bản sơ bộ 1"
+            seal={["Hách", "Hòa"]}
+          >
+            <h2 className="font-display text-5xl leading-[1.05] font-medium text-gold-soft sm:text-6xl">
+              Cung triều <span className="text-primary italic">&amp;</span> phá án
             </h2>
-            <p className="mt-6 max-w-2xl text-base leading-[1.9]">
+            <p className="mt-6 text-sm leading-[1.9] text-foreground/85 sm:text-base sm:leading-[1.9]">
               Phủ Hách Hòa sẽ được xây dựng theo mô hình roleplay cung triều kết hợp trinh thám, phá
               án và đấu trí giữa các tuyến nhân vật.
             </p>
-            <ul className="mt-10 grid border-y border-silk-foreground/50 sm:grid-cols-3">
+            <p className="mt-4 text-sm leading-[1.9] text-muted-foreground">
+              Mỗi người đều có câu chuyện riêng, nhưng những câu chuyện ấy có thể giao nhau tại một
+              thời điểm nhất định và tạo nên những biến cố không ai lường trước.
+            </p>
+          </EdictScroll>
+        </div>
+
+        <div className="mx-auto mt-14 max-w-7xl px-5 lg:mt-20 lg:px-10">
+          <div className="border-2 border-primary/50 p-1">
+            <ul className="grid border border-primary/40 sm:grid-cols-3">
               {PILLARS.map((pillar) => (
                 <li
                   key={pillar.order}
-                  className="border-b border-silk-foreground/30 py-6 last:border-b-0 sm:border-b-0 sm:border-l sm:px-6 sm:first:border-l-0 sm:first:pl-0 sm:last:pr-0"
+                  className="border-b border-primary/30 p-6 last:border-b-0 sm:border-b-0 sm:border-l sm:p-8 sm:first:border-l-0"
                 >
-                  <p className="text-xs tracking-[0.3em]">{pillar.order}</p>
-                  <p className="mt-2 font-display text-3xl font-semibold">{pillar.name}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-silk-foreground/80">
+                  <p className="text-xs tracking-[0.3em] text-primary">{pillar.order}</p>
+                  <p className="mt-3 font-display text-4xl font-medium text-gold-soft">
+                    {pillar.name}
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                     {pillar.text}
                   </p>
                 </li>
               ))}
             </ul>
-          </EdictScroll>
-        </div>
-      </section>
-
-      {/* A mounted hand scroll across the full width, with the note pinned over its corner */}
-      <section className="border-y border-border bg-panel pb-16 lg:pb-32">
-        <div className="mx-auto max-w-7xl px-5 pt-12 lg:px-10 lg:pt-16">
-          <SectionLabel en="Nguồn cảm hứng" vi="Tranh cuộn" />
-        </div>
-        <div className="relative mt-10 lg:mt-14">
-          <div className="border-y border-primary/50 py-2">
-            <div className="aspect-[16/9] sm:aspect-[21/9] lg:aspect-[3/1]">
-              <img
-                src={scrollPalace}
-                alt="Tranh cuộn cổ vẽ phi tần và quan lại quây quần trong ngự hoa viên"
-                width={1904}
-                height={816}
-                loading="lazy"
-                className="size-full object-cover"
-              />
-            </div>
-          </div>
-          <div className="relative mx-5 -mt-10 border border-border bg-ink/95 p-7 sm:p-9 lg:absolute lg:right-10 lg:-bottom-20 lg:mx-0 lg:mt-0 lg:max-w-lg">
-            <h2 className="font-display text-4xl leading-tight font-medium text-gold-soft sm:text-5xl">
-              Cung triều <span className="text-primary italic">&amp;</span> phá án
-            </h2>
-            <p className="mt-5 text-sm leading-[1.9] text-muted-foreground">
-              Mỗi người đều có câu chuyện riêng, nhưng những câu chuyện ấy có thể giao nhau tại một
-              thời điểm nhất định và tạo nên những biến cố không ai lường trước.
-            </p>
           </div>
         </div>
       </section>
