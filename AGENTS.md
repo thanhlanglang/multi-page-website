@@ -35,3 +35,4 @@ use the editor.
 - Document text lives in `src/content/sectionNN.ts`, one file per section, imported only by the route that shows it. Why: keeps each page's bundle to its own text.
 - Content routes render through `src/components/site/DocPage.tsx` and set head() with `pageHead` from `src/lib/seo.ts`. Why: one layout and one metadata shape for every chapter.
 - The site has a single dark theme defined in `:root` of `src/styles.css`; components use tokens only. Why: the look follows one reference board, no light mode.
+- Paintings render through `HangingScroll`, framed text through `BookFrame` / `HandScroll` (all in `src/components/site/`); pages do not hand-roll frames. Why: one scroll-and-old-book framing across every page.

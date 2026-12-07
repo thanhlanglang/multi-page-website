@@ -2,7 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { DocSection } from "@/content/types";
 import { sitePages, type SitePath } from "@/lib/pages";
-import { PaintingFrame } from "./PaintingFrame";
+import { BookFrame } from "./BookFrame";
+import { HangingScroll } from "./HangingScroll";
 import { SectionLabel } from "./SectionLabel";
 
 // Paragraphs that open with a worked example are set apart as asides.
@@ -28,60 +29,64 @@ export function DocPage({ to, sections }: { to: SitePath; sections: DocSection[]
               {page.blurb}
             </p>
           </div>
-          <PaintingFrame
+          <HangingScroll
             src={page.image}
             alt={page.alt}
-            className="mx-auto mb-12 w-full max-w-xs lg:mt-4 lg:mb-16 lg:max-w-sm"
+            priority
+            vignette
+            className="mx-auto mb-12 w-full max-w-xs lg:mb-16 lg:max-w-sm"
           />
         </div>
       </header>
 
-      <div className="mx-auto max-w-7xl px-5 lg:px-10">
+      {/* Each section is one ruled book page: the numeral in the margin column, the text beside it */}
+      <div className="mx-auto max-w-7xl space-y-8 px-5 py-12 lg:space-y-12 lg:px-10 lg:py-20">
         {sections.map((section) => (
-          <section
-            key={section.roman}
-            className="grid gap-6 border-b border-border py-14 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-10 lg:py-20"
-          >
-            <p
-              aria-hidden
-              className="font-display text-6xl leading-none font-medium text-primary/50 md:text-7xl"
-            >
-              {section.roman}
-            </p>
-            <div className="max-w-3xl">
-              <h2 className="font-display text-3xl leading-tight font-medium text-balance text-primary sm:text-4xl">
-                {section.title}
-              </h2>
-              {section.note ? <p className="label-caps mt-4">{section.note}</p> : null}
-              <div className="mt-8 space-y-6">
-                {section.paragraphs.map((text, i) =>
-                  isExample(text) ? (
-                    <p
-                      key={i}
-                      className="border-l border-primary/60 bg-card/60 py-4 pr-4 pl-5 text-[0.95rem] leading-[1.85] text-foreground/85 italic"
-                    >
-                      {text}
-                    </p>
-                  ) : (
-                    <p key={i} className="text-base leading-[1.9] text-foreground/90">
-                      {text}
-                    </p>
-                  ),
-                )}
+          <section key={section.roman}>
+            <BookFrame>
+              <div className="grid md:grid-cols-[8rem_minmax(0,1fr)]">
+                <p
+                  aria-hidden
+                  className="border-b border-primary/40 px-6 py-5 font-display text-5xl leading-none font-medium text-primary/60 md:border-r md:border-b-0 md:py-12 md:text-center md:text-6xl"
+                >
+                  {section.roman}
+                </p>
+                <div className="max-w-3xl px-6 py-8 sm:px-10 sm:py-12">
+                  <h2 className="font-display text-3xl leading-tight font-medium text-balance text-primary sm:text-4xl">
+                    {section.title}
+                  </h2>
+                  {section.note ? <p className="label-caps mt-4">{section.note}</p> : null}
+                  <div className="mt-8 space-y-6">
+                    {section.paragraphs.map((text, i) =>
+                      isExample(text) ? (
+                        <p
+                          key={i}
+                          className="border-l border-primary/60 bg-card/60 py-4 pr-4 pl-5 text-[0.95rem] leading-[1.85] text-foreground/85 italic"
+                        >
+                          {text}
+                        </p>
+                      ) : (
+                        <p key={i} className="text-base leading-[1.9] text-foreground/90">
+                          {text}
+                        </p>
+                      ),
+                    )}
+                  </div>
+                </div>
               </div>
-            </div>
+            </BookFrame>
           </section>
         ))}
       </div>
 
       <nav
         aria-label="Chương trước và chương sau"
-        className="mx-auto grid max-w-7xl gap-px px-5 py-14 sm:grid-cols-2 lg:px-10"
+        className="mx-auto grid max-w-7xl gap-4 px-5 pb-16 sm:grid-cols-2 lg:px-10 lg:pb-24"
       >
         {prev ? (
           <Link
             to={prev.to}
-            className="group flex items-center gap-4 border border-border p-6 transition-colors hover:bg-card"
+            className="group flex items-center gap-4 border-y-2 border-double border-primary/50 bg-card/40 p-6 transition-colors hover:bg-card"
           >
             <ArrowLeft className="size-5 shrink-0 text-primary" aria-hidden />
             <span className="min-w-0">
@@ -94,7 +99,7 @@ export function DocPage({ to, sections }: { to: SitePath; sections: DocSection[]
         ) : (
           <Link
             to="/"
-            className="group flex items-center gap-4 border border-border p-6 transition-colors hover:bg-card"
+            className="group flex items-center gap-4 border-y-2 border-double border-primary/50 bg-card/40 p-6 transition-colors hover:bg-card"
           >
             <ArrowLeft className="size-5 shrink-0 text-primary" aria-hidden />
             <span className="min-w-0">
@@ -108,7 +113,7 @@ export function DocPage({ to, sections }: { to: SitePath; sections: DocSection[]
         {next ? (
           <Link
             to={next.to}
-            className="group flex items-center justify-end gap-4 border border-border p-6 text-right transition-colors hover:bg-card"
+            className="group flex items-center justify-end gap-4 border-y-2 border-double border-primary/50 bg-card/40 p-6 text-right transition-colors hover:bg-card"
           >
             <span className="min-w-0">
               <span className="label-caps block">Chương sau</span>
@@ -121,7 +126,7 @@ export function DocPage({ to, sections }: { to: SitePath; sections: DocSection[]
         ) : (
           <Link
             to="/"
-            className="group flex items-center justify-end gap-4 border border-border p-6 text-right transition-colors hover:bg-card"
+            className="group flex items-center justify-end gap-4 border-y-2 border-double border-primary/50 bg-card/40 p-6 text-right transition-colors hover:bg-card"
           >
             <span className="min-w-0">
               <span className="label-caps block">Hết</span>

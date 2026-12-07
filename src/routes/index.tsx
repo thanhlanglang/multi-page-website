@@ -5,7 +5,9 @@ import scrollPalace from "@/assets/scroll-palace.jpg";
 import tileStory from "@/assets/tile-story.jpg";
 import tileClue from "@/assets/tile-clue.jpg";
 import { EdictScroll } from "@/components/site/EdictScroll";
-import { PaintingFrame } from "@/components/site/PaintingFrame";
+import { BookFrame } from "@/components/site/BookFrame";
+import { HandScroll } from "@/components/site/HandScroll";
+import { HangingScroll } from "@/components/site/HangingScroll";
 import { SectionLabel } from "@/components/site/SectionLabel";
 import { sitePages } from "@/lib/pages";
 
@@ -51,7 +53,7 @@ const PILLARS = [
 function Index() {
   return (
     <>
-      {/* Opening: title on the left, a framed painting with a round vignette on the right */}
+      {/* Opening: title on the left, a hanging scroll with a round vignette on the right */}
       <section className="relative isolate overflow-hidden">
         <img
           src={heroRoofs}
@@ -93,7 +95,9 @@ function Index() {
               </div>
             </div>
 
-            <PaintingFrame
+            <HangingScroll
+              priority
+              vignette
               src={tileStory}
               alt="Tranh lụa cổ vẽ hoàng hậu một mình trong điện vắng"
               detailSrc={tileClue}
@@ -134,8 +138,8 @@ function Index() {
         </div>
 
         <div className="mx-auto mt-14 max-w-7xl px-5 lg:mt-20 lg:px-10">
-          <div className="border-2 border-primary/50 p-1">
-            <ul className="grid border border-primary/40 sm:grid-cols-3">
+          <BookFrame>
+            <ul className="grid sm:grid-cols-3">
               {PILLARS.map((pillar) => (
                 <li
                   key={pillar.order}
@@ -151,7 +155,7 @@ function Index() {
                 </li>
               ))}
             </ul>
-          </div>
+          </BookFrame>
         </div>
       </section>
 
@@ -167,51 +171,50 @@ function Index() {
             </div>
           </div>
 
-          <ul className="mt-12 grid gap-px border border-border bg-border md:grid-cols-2">
+          {/* Six square paintings, each mounted as its own hanging scroll */}
+          <ul className="mt-14 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
             {sitePages.map((page) => (
-              <li key={page.to} className="bg-ink">
-                <Link
-                  to={page.to}
-                  className="group grid h-full grid-cols-[auto_minmax(0,1fr)] items-center gap-6 p-6 transition-colors hover:bg-card sm:gap-8 sm:p-8"
-                >
-                  <div className="aspect-square w-24 overflow-hidden rounded-full outline-1 outline-offset-4 outline-primary/40 sm:w-28">
-                    <img
-                      src={page.image}
-                      alt={page.alt}
-                      width={900}
-                      height={1125}
-                      loading="lazy"
-                      className="size-full object-cover opacity-80 transition duration-700 group-hover:scale-105 group-hover:opacity-100 group-focus-visible:opacity-100"
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-xs tracking-[0.3em] text-primary uppercase">Chương {page.order}</p>
-                    <p className="mt-2 font-display text-3xl leading-tight font-medium text-foreground transition-colors group-hover:text-gold-soft sm:text-4xl">
-                      {page.label}
-                    </p>
-                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                      {page.blurb}
-                    </p>
-                    <span className="mt-4 inline-flex items-center gap-2 text-xs tracking-[0.24em] text-primary uppercase">
-                      Đọc chương
-                      <ArrowRight
-                        className="size-3.5 transition-transform group-hover:translate-x-1"
-                        aria-hidden
-                      />
-                    </span>
-                  </div>
+              <li key={page.to}>
+                <Link to={page.to} className="group block">
+                  <HangingScroll
+                    src={page.image}
+                    alt={page.alt}
+                    shape="square"
+                    caption={
+                      <>
+                        <p className="text-xs tracking-[0.3em] text-primary uppercase">
+                          Chương {page.order}
+                        </p>
+                        <p className="mt-2 font-display text-3xl leading-tight font-medium text-foreground transition-colors group-hover:text-gold-soft sm:text-4xl">
+                          {page.label}
+                        </p>
+                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                          {page.blurb}
+                        </p>
+                        <span className="mt-4 inline-flex items-center gap-2 text-xs tracking-[0.24em] text-primary uppercase">
+                          Đọc chương
+                          <ArrowRight
+                            className="size-3.5 transition-transform group-hover:translate-x-1"
+                            aria-hidden
+                          />
+                        </span>
+                      </>
+                    }
+                  />
                 </Link>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="border-t border-border">
-          <p className="mx-auto max-w-3xl px-5 py-20 text-center font-display text-2xl leading-relaxed text-foreground/90 italic sm:text-3xl lg:py-28">
-            Người điều tra phải tìm cách bóc tách sự thật, hung thủ phải tìm cách bảo vệ bí mật, nhân
-            chứng phải lựa chọn giữa việc nói ra và tiếp tục im lặng, còn những người nắm giữ quyền
-            lực phải quyết định sự thật nào được phép tồn tại.
-          </p>
+        <div className="mx-auto max-w-5xl px-5 pb-20 lg:px-10 lg:pb-28">
+          <HandScroll>
+            <p className="px-6 py-12 text-center font-display text-2xl leading-relaxed text-foreground/90 italic sm:px-12 sm:text-3xl lg:py-16">
+              Người điều tra phải tìm cách bóc tách sự thật, hung thủ phải tìm cách bảo vệ bí mật,
+              nhân chứng phải lựa chọn giữa việc nói ra và tiếp tục im lặng, còn những người nắm giữ
+              quyền lực phải quyết định sự thật nào được phép tồn tại.
+            </p>
+          </HandScroll>
         </div>
       </section>
     </>

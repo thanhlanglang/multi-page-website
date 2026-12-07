@@ -3,7 +3,7 @@ import { SITE_NAME, sitePages } from "@/lib/pages";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b-4 border-double border-primary/40 bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-3 lg:flex-row lg:items-center lg:justify-between lg:px-10">
         <Link
           to="/"

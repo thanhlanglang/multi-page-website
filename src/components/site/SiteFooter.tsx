@@ -3,7 +3,7 @@ import { SITE_NAME, sitePages } from "@/lib/pages";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-ink">
+    <footer className="border-t-4 border-double border-primary/40 bg-ink">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:px-10">
         <div>
           <p className="font-display text-3xl font-semibold text-primary">{SITE_NAME}</p>
