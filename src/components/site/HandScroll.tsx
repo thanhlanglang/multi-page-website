@@ -11,11 +11,17 @@ function Rod() {
 }
 
 // A short hand scroll opened flat: a rod at each end, ruled along the top and bottom.
-export function HandScroll({ children, className = "" }: { children: ReactNode; className?: string }) {
+export function HandScroll({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   return (
     <div className={`flex items-stretch ${className}`}>
       <Rod />
-      <div className="min-w-0 flex-1 bg-card py-1.5">
+      <div className="min-w-0 flex-1 bg-paper py-1.5">
         <div className="h-full border-y border-primary/40">{children}</div>
       </div>
       <Rod />

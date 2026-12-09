@@ -3,11 +3,11 @@ import { SITE_NAME, sitePages } from "@/lib/pages";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b-4 border-double border-primary/40 bg-background/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 paper-surface border-b border-primary/30">
       <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-3 lg:flex-row lg:items-center lg:justify-between lg:px-10">
         <Link
           to="/"
-          className="font-display text-2xl font-semibold tracking-wide text-primary"
+          className="border-l-2 border-seal pl-3 font-display text-2xl font-semibold text-foreground"
         >
           {SITE_NAME}
         </Link>
@@ -19,7 +19,7 @@ export function SiteHeader() {
             <Link
               key={page.to}
               to={page.to}
-              className="shrink-0 border-b border-transparent pb-1 text-xs tracking-[0.18em] whitespace-nowrap text-muted-foreground uppercase transition-colors hover:text-gold-soft"
+              className="shrink-0 border-b border-transparent pb-1 text-xs tracking-[0.18em] whitespace-nowrap text-muted-foreground uppercase transition-colors hover:text-primary"
               activeProps={{ className: "border-primary! text-primary!" }}
             >
               {page.label}

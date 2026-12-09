@@ -3,10 +3,12 @@ import { SITE_NAME, sitePages } from "@/lib/pages";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t-4 border-double border-primary/40 bg-ink">
+    <footer className="border-t border-primary/40 bg-ink">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:px-10">
         <div>
-          <p className="font-display text-3xl font-semibold text-primary">{SITE_NAME}</p>
+          <p className="border-l-2 border-seal pl-4 font-display text-3xl font-semibold text-gold-soft">
+            {SITE_NAME}
+          </p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
             Roleplay cung triều kết hợp trinh thám, phá án và đấu trí giữa các tuyến nhân vật.
           </p>

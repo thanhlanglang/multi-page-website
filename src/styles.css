@@ -74,6 +74,8 @@
   --color-ink: var(--ink);
   --color-gold-soft: var(--gold-soft);
   --color-seal: var(--seal);
+  --color-paper: var(--paper);
+  --color-paper-ink: var(--paper-ink);
   --font-display: "Cormorant Garamond", "Noto Serif", Georgia, serif;
   --font-sans: "Noto Serif", Georgia, "Times New Roman", serif;
 }
@@ -82,7 +84,10 @@
   /* Single dark, ink-and-silk theme: near-black charcoal, parchment text, aged copper-gold accent. */
   color-scheme: dark;
   --radius: 0.125rem;
-  --background: oklch(0.165 0.006 75);
+  --paper: oklch(0.985 0.005 95);
+  --paper-ink: oklch(0.27 0.017 155);
+  --frame-shadow: 0 16px 36px oklch(0.12 0.01 150 / 16%);
+  --background: oklch(0.19 0.015 160);
   --foreground: oklch(0.86 0.028 85);
   --card: oklch(0.215 0.01 90);
   --card-foreground: oklch(0.86 0.028 85);
@@ -101,8 +106,8 @@
   --border: oklch(0.7 0.095 68 / 22%);
   --input: oklch(0.7 0.095 68 / 30%);
   --ring: oklch(0.7 0.095 68);
-  --panel: oklch(0.235 0.012 95);
-  --ink: oklch(0.12 0.004 75);
+  --panel: oklch(0.23 0.018 160);
+  --ink: oklch(0.145 0.012 160);
   --gold-soft: oklch(0.8 0.07 80);
   /* Vermilion of the edict seal. */
   --seal: oklch(0.56 0.16 30);
@@ -119,42 +124,6 @@
   --sidebar-accent-foreground: oklch(0.9 0.03 85);
   --sidebar-border: oklch(0.7 0.095 68 / 22%);
   --sidebar-ring: oklch(0.7 0.095 68);
-}
-
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
 @layer base {
@@ -186,7 +155,110 @@
 @utility label-caps {
   font-family: var(--font-sans);
   font-size: 0.72rem;
-  letter-spacing: 0.32em;
+  letter-spacing: 0;
   text-transform: uppercase;
   color: var(--color-primary);
+}
+
+/* Paper and ink are contrasting surfaces within one theme, not separate modes. */
+.paper-surface {
+  --foreground: var(--paper-ink);
+  --muted-foreground: oklch(0.48 0.015 155);
+  --primary: oklch(0.52 0.075 72);
+  --gold-soft: oklch(0.48 0.07 72);
+  --card: oklch(0.96 0.008 95);
+  --border: oklch(0.52 0.075 72 / 25%);
+  background: var(--paper);
+  color: var(--foreground);
+}
+.art-window {
+  filter: drop-shadow(var(--frame-shadow));
+}
+.art-window-gold {
+  background: var(--gold-soft);
+  padding: 2px;
+}
+.art-window-mat {
+  background: var(--paper);
+  padding: 6px;
+}
+.art-window-inner {
+  background: var(--primary);
+  padding: 1px;
+}
+.art-window img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.window-octagon {
+  clip-path: polygon(27% 0, 73% 0, 100% 27%, 100% 73%, 73% 100%, 27% 100%, 0 73%, 0 27%);
+}
+.window-antique {
+  clip-path: polygon(
+    10% 0,
+    90% 0,
+    90% 3%,
+    97% 3%,
+    97% 7%,
+    100% 7%,
+    100% 93%,
+    97% 93%,
+    97% 97%,
+    90% 97%,
+    90% 100%,
+    10% 100%,
+    10% 97%,
+    3% 97%,
+    3% 93%,
+    0 93%,
+    0 7%,
+    3% 7%,
+    3% 3%,
+    10% 3%
+  );
+}
+.window-lobed {
+  clip-path: url(#art-lobed);
+}
+.art-window-gold,
+.art-window-mat,
+.art-window-inner,
+.art-window-image {
+  width: 100%;
+  height: 100%;
+}
+.reference-band {
+  background: linear-gradient(to bottom, var(--paper) 0 52%, var(--background) 52% 100%);
+}
+.vertical-slip {
+  writing-mode: vertical-rl;
+}
+.book-paper {
+  background: var(--paper);
+}
+.book-paper > div {
+  position: relative;
+}
+.book-paper > div::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--border);
+  pointer-events: none;
+}
+body {
+  letter-spacing: 0;
+}
+[class*="tracking-"] {
+  letter-spacing: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+  }
 }

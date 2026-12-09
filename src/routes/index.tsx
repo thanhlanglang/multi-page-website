@@ -3,7 +3,6 @@ import { ArrowRight } from "lucide-react";
 import heroRoofs from "@/assets/hero-roofs.jpg";
 import scrollPalace from "@/assets/scroll-palace.jpg";
 import tileStory from "@/assets/tile-story.jpg";
-import tileClue from "@/assets/tile-clue.jpg";
 import { EdictScroll } from "@/components/site/EdictScroll";
 import { BookFrame } from "@/components/site/BookFrame";
 import { HandScroll } from "@/components/site/HandScroll";
@@ -53,103 +52,91 @@ const PILLARS = [
 function Index() {
   return (
     <>
-      {/* Opening: title on the left, a hanging scroll with a round vignette on the right */}
-      <section className="relative isolate overflow-hidden">
+      <section className="relative isolate overflow-hidden bg-ink">
         <img
           src={heroRoofs}
           alt=""
           width={1792}
           height={1008}
-          className="absolute inset-0 -z-10 size-full object-cover opacity-60"
+          className="absolute inset-0 -z-10 size-full object-cover opacity-35"
         />
-        <div className="absolute inset-0 -z-10 bg-linear-to-r from-background via-background/70 to-background/30" />
-        <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-linear-to-t from-background to-transparent" />
-
-        <div className="mx-auto max-w-7xl px-5 pt-12 pb-16 lg:px-10 lg:pt-20 lg:pb-24">
-          <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-10">
-            <div>
-              <SectionLabel en="Tổng kết & phát triển ý tưởng" vi="Bản sơ bộ 1" />
-              <h1 className="mt-8 font-display text-7xl leading-[0.92] font-medium text-foreground sm:text-8xl lg:text-9xl">
-                Phủ
-                <span className="block pl-[0.6em] text-gold-soft italic">Hách Hòa</span>
-              </h1>
-              <p className="mt-10 max-w-md text-base leading-relaxed text-foreground/85 sm:text-lg">
-                Định hướng xây dựng cốt truyện, cơ chế vận hành, hệ thống phá án và tương tác giữa
-                người chơi.
-              </p>
-              <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-                <Link
-                  to="/dinh-huong"
-                  className="inline-flex items-center gap-3 bg-primary px-7 py-3.5 text-xs tracking-[0.28em] text-primary-foreground uppercase transition-colors hover:bg-gold-soft"
-                >
-                  Bắt đầu đọc
-                  <ArrowRight className="size-4" aria-hidden />
-                </Link>
-                <Link
-                  to="/"
-                  hash="muc-luc"
-                  className="border-b border-primary/60 pb-1 text-xs tracking-[0.28em] text-primary uppercase transition-colors hover:text-gold-soft"
-                >
-                  Xem mục lục
-                </Link>
-              </div>
-            </div>
-
-            <HangingScroll
-              priority
-              vignette
-              src={tileStory}
-              alt="Tranh lụa cổ vẽ hoàng hậu một mình trong điện vắng"
-              detailSrc={tileClue}
-              detailAlt="Tranh lụa cổ vẽ cung nhân cầm đèn lồng trong đêm"
-              className="mx-auto w-full max-w-xs lg:max-w-sm"
-            />
+        <div className="mx-auto max-w-7xl px-5 pt-16 pb-20 text-center lg:px-10 lg:pt-20 lg:pb-24">
+          <SectionLabel en="Tổng kết & phát triển ý tưởng" vi="Bản sơ bộ 1" />
+          <h1 className="mt-8 font-display text-6xl leading-tight font-medium text-gold-soft sm:text-7xl lg:text-8xl">
+            Phủ Hách Hòa
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-foreground/85">
+            Định hướng xây dựng cốt truyện, cơ chế vận hành, hệ thống phá án và tương tác giữa người
+            chơi.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-8">
+            <Link
+              to="/dinh-huong"
+              className="inline-flex items-center gap-3 border-b border-primary pb-2 text-sm text-primary transition-colors hover:text-foreground"
+            >
+              Bắt đầu đọc <ArrowRight className="size-4" aria-hidden />
+            </Link>
+            <Link
+              to="/"
+              hash="muc-luc"
+              className="border-b border-primary/40 pb-2 text-sm text-foreground transition-colors hover:text-primary"
+            >
+              Xem mục lục
+            </Link>
           </div>
-
         </div>
       </section>
 
-      {/* The edict: a hand scroll unrolled from its roller, then the three strands ruled like an old book page */}
-      <section className="overflow-hidden border-y border-border bg-panel pb-16 lg:pb-24">
-        <div className="mx-auto max-w-7xl px-5 pt-12 lg:px-10 lg:pt-16">
-          <SectionLabel en="Chiếu thư" vi="Tranh cuộn" />
+      <section className="reference-band">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20 lg:px-10 lg:py-16">
+          <HangingScroll
+            priority
+            src={tileStory}
+            alt="Tranh lụa cổ vẽ hoàng hậu một mình trong điện vắng"
+            ornament="lobed"
+            className="mx-auto w-full max-w-sm lg:max-w-md"
+          />
+          <div className="min-w-0">
+            <div className="paper-surface pb-8 md:pb-12">
+              <SectionLabel en="Phủ Hách Hòa" vi="Cung triều" />
+              <h2 className="mt-5 font-display text-4xl leading-tight font-medium text-foreground sm:text-5xl">
+                Cung triều <span className="text-primary italic">&amp;</span> phá án
+              </h2>
+              <p className="mt-5 max-w-lg text-sm leading-[1.9] text-muted-foreground">
+                Phủ Hách Hòa sẽ được xây dựng theo mô hình roleplay cung triều kết hợp trinh thám,
+                phá án và đấu trí giữa các tuyến nhân vật.
+              </p>
+            </div>
+            <div className="bg-background pt-8 md:pt-12">
+              <p className="max-w-lg text-sm leading-[1.9] text-foreground/85">
+                Mỗi người đều có câu chuyện riêng, nhưng những câu chuyện ấy có thể giao nhau tại
+                một thời điểm nhất định và tạo nên những biến cố không ai lường trước.
+              </p>
+              <p
+                aria-hidden
+                className="mt-6 inline-block border-2 border-seal p-1 font-display text-seal"
+              >
+                <span className="block border border-seal px-3 py-2">Hách Hòa</span>
+              </p>
+            </div>
+          </div>
         </div>
-        <div className="mt-10 lg:mt-14">
-          <EdictScroll
-            image={scrollPalace}
-            alt="Tranh cuộn cổ vẽ phi tần và quan lại quây quần trong ngự hoa viên"
-            width={1904}
-            height={816}
-            slip="Phủ Hách Hòa · Bản sơ bộ 1"
-            seal={["Hách", "Hòa"]}
-          >
-            <h2 className="font-display text-5xl leading-[1.05] font-medium text-gold-soft sm:text-6xl">
-              Cung triều <span className="text-primary italic">&amp;</span> phá án
-            </h2>
-            <p className="mt-6 text-sm leading-[1.9] text-foreground/85 sm:text-base sm:leading-[1.9]">
-              Phủ Hách Hòa sẽ được xây dựng theo mô hình roleplay cung triều kết hợp trinh thám, phá
-              án và đấu trí giữa các tuyến nhân vật.
-            </p>
-            <p className="mt-4 text-sm leading-[1.9] text-muted-foreground">
-              Mỗi người đều có câu chuyện riêng, nhưng những câu chuyện ấy có thể giao nhau tại một
-              thời điểm nhất định và tạo nên những biến cố không ai lường trước.
-            </p>
-          </EdictScroll>
-        </div>
+      </section>
 
-        <div className="mx-auto mt-14 max-w-7xl px-5 lg:mt-20 lg:px-10">
+      <section className="paper-surface">
+        <div className="mx-auto max-w-7xl px-5 py-12 lg:px-10 lg:py-16">
           <BookFrame>
             <ul className="grid sm:grid-cols-3">
               {PILLARS.map((pillar) => (
                 <li
                   key={pillar.order}
-                  className="border-b border-primary/30 p-6 last:border-b-0 sm:border-b-0 sm:border-l sm:p-8 sm:first:border-l-0"
+                  className="border-b border-primary/30 p-7 last:border-b-0 sm:border-b-0 sm:border-l sm:p-9 sm:first:border-l-0"
                 >
-                  <p className="text-xs tracking-[0.3em] text-primary">{pillar.order}</p>
-                  <p className="mt-3 font-display text-4xl font-medium text-gold-soft">
+                  <p className="text-xs text-seal">{pillar.order}</p>
+                  <h3 className="mt-3 font-display text-3xl font-medium text-foreground">
                     {pillar.name}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  </h3>
+                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                     {pillar.text}
                   </p>
                 </li>
@@ -159,57 +146,71 @@ function Index() {
         </div>
       </section>
 
-      {/* Chapter index */}
-      <section id="muc-luc" className="scroll-mt-24 bg-ink">
-        <div className="mx-auto max-w-7xl px-5 pt-12 pb-16 lg:px-10 lg:pt-20 lg:pb-24">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <SectionLabel en="Mục lục" vi="Sáu chương" />
-              <h2 className="mt-6 font-display text-5xl font-medium text-foreground sm:text-6xl">
-                Lần theo <span className="text-gold-soft italic">từng chương</span>
-              </h2>
-            </div>
-          </div>
-
-          {/* Six square paintings, each mounted as its own hanging scroll */}
-          <ul className="mt-14 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
-            {sitePages.map((page) => (
-              <li key={page.to}>
-                <Link to={page.to} className="group block">
-                  <HangingScroll
-                    src={page.image}
-                    alt={page.alt}
-                    shape="square"
-                    caption={
-                      <>
-                        <p className="text-xs tracking-[0.3em] text-primary uppercase">
-                          Chương {page.order}
-                        </p>
-                        <p className="mt-2 font-display text-3xl leading-tight font-medium text-foreground transition-colors group-hover:text-gold-soft sm:text-4xl">
-                          {page.label}
-                        </p>
-                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                          {page.blurb}
-                        </p>
-                        <span className="mt-4 inline-flex items-center gap-2 text-xs tracking-[0.24em] text-primary uppercase">
-                          Đọc chương
-                          <ArrowRight
-                            className="size-3.5 transition-transform group-hover:translate-x-1"
-                            aria-hidden
-                          />
-                        </span>
-                      </>
-                    }
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
+      <section className="bg-panel py-10 lg:py-16">
+        <div className="mx-auto max-w-7xl px-5 lg:px-10">
+          <EdictScroll
+            image={scrollPalace}
+            alt="Tranh cuộn cổ vẽ phi tần và quan lại quây quần trong ngự hoa viên"
+            width={1904}
+            height={816}
+            slip="Phủ Hách Hòa"
+            seal={["Hách", "Hòa"]}
+          >
+            <SectionLabel en="Chiếu thư" vi="Bản sơ bộ 1" />
+            <h2 className="mt-4 font-display text-3xl font-medium text-foreground sm:text-4xl">
+              Cung đình · Phá án · Đấu trí
+            </h2>
+          </EdictScroll>
         </div>
+      </section>
 
-        <div className="mx-auto max-w-5xl px-5 pb-20 lg:px-10 lg:pb-28">
-          <HandScroll>
-            <p className="px-6 py-12 text-center font-display text-2xl leading-relaxed text-foreground/90 italic sm:px-12 sm:text-3xl lg:py-16">
+      <section id="muc-luc" className="scroll-mt-24">
+        <div className="paper-surface px-5 py-12 text-center lg:py-16">
+          <p className="label-caps">Mục lục · Sáu chương</p>
+          <h2 className="mt-4 font-display text-4xl font-medium text-foreground sm:text-5xl">
+            Lần theo từng chương
+          </h2>
+        </div>
+        <ul>
+          {sitePages.map((page, index) => (
+            <li key={page.to} className={index % 2 === 0 ? "paper-surface" : "bg-panel"}>
+              <Link
+                to={page.to}
+                className="group mx-auto grid max-w-7xl items-center gap-8 px-5 py-10 md:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1fr)] md:gap-12 lg:px-10 lg:py-14"
+              >
+                <span className="font-display text-3xl text-primary md:vertical-slip">
+                  {page.order}
+                </span>
+                <HangingScroll
+                  src={page.image}
+                  alt={page.alt}
+                  shape="square"
+                  ornament={index % 3 === 0 ? "octagon" : index % 3 === 1 ? "antique" : "lobed"}
+                  className="mx-auto w-full max-w-[17rem] sm:max-w-xs"
+                />
+                <div className="min-w-0 pb-4">
+                  <p className="label-caps">Chương {page.order}</p>
+                  <h3 className="mt-4 font-display text-4xl leading-tight font-medium text-foreground transition-colors group-hover:text-primary sm:text-5xl">
+                    {page.label}
+                  </h3>
+                  <p className="mt-5 max-w-md text-sm leading-[1.9] text-muted-foreground">
+                    {page.blurb}
+                  </p>
+                  <span className="mt-7 inline-flex items-center gap-3 border-b border-primary/50 pb-2 text-sm text-primary">
+                    Đọc chương{" "}
+                    <ArrowRight
+                      className="size-4 transition-transform group-hover:translate-x-1"
+                      aria-hidden
+                    />
+                  </span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="paper-surface px-5 py-16 lg:py-20">
+          <HandScroll className="mx-auto max-w-5xl">
+            <p className="px-6 py-10 text-center font-display text-2xl leading-relaxed text-foreground italic sm:px-14 sm:text-3xl">
               Người điều tra phải tìm cách bóc tách sự thật, hung thủ phải tìm cách bảo vệ bí mật,
               nhân chứng phải lựa chọn giữa việc nói ra và tiếp tục im lặng, còn những người nắm giữ
               quyền lực phải quyết định sự thật nào được phép tồn tại.

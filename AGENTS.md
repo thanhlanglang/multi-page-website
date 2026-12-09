@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,6 +28,7 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Project rules
@@ -34,5 +36,5 @@ use the editor.
 - Content pages are listed once in `src/lib/pages.ts`; header, footer, home tiles and prev/next read it. Why: adding a page means one entry plus one route file.
 - Document text lives in `src/content/sectionNN.ts`, one file per section, imported only by the route that shows it. Why: keeps each page's bundle to its own text.
 - Content routes render through `src/components/site/DocPage.tsx` and set head() with `pageHead` from `src/lib/seo.ts`. Why: one layout and one metadata shape for every chapter.
-- The site has a single dark theme defined in `:root` of `src/styles.css`; components use tokens only. Why: the look follows one reference board, no light mode.
-- Paintings render through `HangingScroll`, framed text through `BookFrame` / `HandScroll` (all in `src/components/site/`); pages do not hand-roll frames. Why: one scroll-and-old-book framing across every page.
+- The site uses one token theme with contextual paper-surface overrides in `src/styles.css`; components use semantic tokens only. Why: alternating paper and ink bands stay legible without a theme switch.
+- Paintings render through `HangingScroll` with antique, octagonal or lobed windows; text uses `BookFrame`, and horizontal painting scrolls use `EdictScroll`. Why: shared framing keeps every chapter consistent with the reference.

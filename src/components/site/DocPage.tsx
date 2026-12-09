@@ -18,8 +18,13 @@ export function DocPage({ to, sections }: { to: SitePath; sections: DocSection[]
 
   return (
     <article>
-      <header className="border-b border-border bg-panel">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pt-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16 lg:px-10 lg:pt-20">
+      <header className="relative isolate overflow-hidden border-b border-border bg-panel">
+        <img
+          src={page.image}
+          alt=""
+          className="absolute inset-0 -z-10 size-full object-cover opacity-10"
+        />
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pt-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16 lg:px-10 lg:pt-12">
           <div className="lg:pb-16">
             <SectionLabel en={`Chương ${page.order}`} vi={page.label} />
             <h1 className="mt-8 font-display text-4xl leading-[1.1] font-medium text-balance text-gold-soft sm:text-5xl lg:text-6xl">
@@ -33,16 +38,16 @@ export function DocPage({ to, sections }: { to: SitePath; sections: DocSection[]
             src={page.image}
             alt={page.alt}
             priority
-            vignette
-            className="mx-auto mb-12 w-full max-w-xs lg:mb-16 lg:max-w-sm"
+            ornament={index % 3 === 0 ? "lobed" : index % 3 === 1 ? "antique" : "octagon"}
+            className="mx-auto mb-12 w-full max-w-xs lg:mb-12 lg:max-w-xs"
           />
         </div>
       </header>
 
       {/* Each section is one ruled book page: the numeral in the margin column, the text beside it */}
-      <div className="mx-auto max-w-7xl space-y-8 px-5 py-12 lg:space-y-12 lg:px-10 lg:py-20">
+      <div className="paper-surface mx-auto space-y-10 px-5 py-12 lg:space-y-14 lg:px-10 lg:py-20">
         {sections.map((section) => (
-          <section key={section.roman}>
+          <section key={section.roman} className="mx-auto max-w-5xl">
             <BookFrame>
               <div className="grid md:grid-cols-[8rem_minmax(0,1fr)]">
                 <p
@@ -61,7 +66,7 @@ export function DocPage({ to, sections }: { to: SitePath; sections: DocSection[]
                       isExample(text) ? (
                         <p
                           key={i}
-                          className="border-l border-primary/60 bg-card/60 py-4 pr-4 pl-5 text-[0.95rem] leading-[1.85] text-foreground/85 italic"
+                          className="border-l border-primary/60 bg-card py-4 pr-4 pl-5 text-[0.95rem] leading-[1.85] text-foreground/85 italic"
                         >
                           {text}
                         </p>
@@ -81,7 +86,7 @@ export function DocPage({ to, sections }: { to: SitePath; sections: DocSection[]
 
       <nav
         aria-label="Chương trước và chương sau"
-        className="mx-auto grid max-w-7xl gap-4 px-5 pb-16 sm:grid-cols-2 lg:px-10 lg:pb-24"
+        className="paper-surface grid gap-4 px-5 py-12 sm:grid-cols-2 lg:px-[max(2.5rem,calc((100%-64rem)/2))] lg:py-16"
       >
         {prev ? (
           <Link

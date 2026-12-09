@@ -135,6 +135,13 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <div className="flex min-h-screen flex-col">
+        <svg aria-hidden width="0" height="0" className="absolute">
+          <defs>
+            <clipPath id="art-lobed" clipPathUnits="objectBoundingBox">
+              <path d="M.5 0C.64 0 .73 .1 .73 .25C.88 .25 1 .35 1 .5C1 .65 .88 .75 .73 .75C.73 .9 .64 1 .5 1C.36 1 .27 .9 .27 .75C.12 .75 0 .65 0 .5C0 .35 .12 .25 .27 .25C.27 .1 .36 0 .5 0Z" />
+            </clipPath>
+          </defs>
+        </svg>
         <SiteHeader />
         <main className="flex-1">
           <Outlet />
