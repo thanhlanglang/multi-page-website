@@ -1,12 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import heroRoofs from "@/assets/hero-roofs.jpg";
 import scrollPalace from "@/assets/scroll-palace.jpg";
 import tileStory from "@/assets/tile-story.jpg";
 import { EdictScroll } from "@/components/site/EdictScroll";
 import { BookFrame } from "@/components/site/BookFrame";
 import { HandScroll } from "@/components/site/HandScroll";
-import { HangingScroll } from "@/components/site/HangingScroll";
+import { ReferencePanel } from "@/components/site/ReferencePanel";
 import { SectionLabel } from "@/components/site/SectionLabel";
 import { sitePages } from "@/lib/pages";
 
@@ -52,75 +51,47 @@ const PILLARS = [
 function Index() {
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-ink">
-        <img
-          src={heroRoofs}
-          alt=""
-          width={1792}
-          height={1008}
-          className="absolute inset-0 -z-10 size-full object-cover opacity-35"
-        />
-        <div className="mx-auto max-w-7xl px-5 pt-16 pb-20 text-center lg:px-10 lg:pt-20 lg:pb-24">
-          <SectionLabel en="Tổng kết & phát triển ý tưởng" vi="Bản sơ bộ 1" />
-          <h1 className="mt-8 font-display text-6xl leading-tight font-medium text-gold-soft sm:text-7xl lg:text-8xl">
-            Phủ Hách Hòa
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-foreground/85">
+      <section>
+        <ReferencePanel
+          layout="center"
+          image={tileStory}
+          alt="Tranh lụa cổ vẽ hoàng hậu một mình trong điện vắng"
+          title="Phủ Hách Hòa"
+          label="Tổng kết & phát triển ý tưởng · Bản sơ bộ 1"
+          priority
+          heading="h1"
+        >
+          <p>
             Định hướng xây dựng cốt truyện, cơ chế vận hành, hệ thống phá án và tương tác giữa người
             chơi.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-8">
-            <Link
-              to="/dinh-huong"
-              className="inline-flex items-center gap-3 border-b border-primary pb-2 text-sm text-primary transition-colors hover:text-foreground"
-            >
+          <div className="reference-actions">
+            <Link to="/dinh-huong">
               Bắt đầu đọc <ArrowRight className="size-4" aria-hidden />
             </Link>
-            <Link
-              to="/"
-              hash="muc-luc"
-              className="border-b border-primary/40 pb-2 text-sm text-foreground transition-colors hover:text-primary"
-            >
+            <Link to="/" hash="muc-luc">
               Xem mục lục
             </Link>
           </div>
-        </div>
+        </ReferencePanel>
       </section>
-
-      <section className="reference-band">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20 lg:px-10 lg:py-16">
-          <HangingScroll
-            priority
-            src={tileStory}
-            alt="Tranh lụa cổ vẽ hoàng hậu một mình trong điện vắng"
-            ornament="lobed"
-            className="mx-auto w-full max-w-sm lg:max-w-md"
-          />
-          <div className="min-w-0">
-            <div className="paper-surface pb-8 md:pb-12">
-              <SectionLabel en="Phủ Hách Hòa" vi="Cung triều" />
-              <h2 className="mt-5 font-display text-4xl leading-tight font-medium text-foreground sm:text-5xl">
-                Cung triều <span className="text-primary italic">&amp;</span> phá án
-              </h2>
-              <p className="mt-5 max-w-lg text-sm leading-[1.9] text-muted-foreground">
-                Phủ Hách Hòa sẽ được xây dựng theo mô hình roleplay cung triều kết hợp trinh thám,
-                phá án và đấu trí giữa các tuyến nhân vật.
-              </p>
-            </div>
-            <div className="bg-background pt-8 md:pt-12">
-              <p className="max-w-lg text-sm leading-[1.9] text-foreground/85">
-                Mỗi người đều có câu chuyện riêng, nhưng những câu chuyện ấy có thể giao nhau tại
-                một thời điểm nhất định và tạo nên những biến cố không ai lường trước.
-              </p>
-              <p
-                aria-hidden
-                className="mt-6 inline-block border-2 border-seal p-1 font-display text-seal"
-              >
-                <span className="block border border-seal px-3 py-2">Hách Hòa</span>
-              </p>
-            </div>
-          </div>
-        </div>
+      <section>
+        <ReferencePanel
+          layout="horizontal"
+          image={scrollPalace}
+          alt="Tranh cổ vẽ phi tần và quan lại trong ngự hoa viên"
+          title="Cung triều & phá án"
+          label="Phủ Hách Hòa · Cung triều"
+        >
+          <p>
+            Phủ Hách Hòa sẽ được xây dựng theo mô hình roleplay cung triều kết hợp trinh thám, phá
+            án và đấu trí giữa các tuyến nhân vật.
+          </p>
+          <p className="mt-4">
+            Mỗi người đều có câu chuyện riêng, nhưng những câu chuyện ấy có thể giao nhau tại một
+            thời điểm nhất định và tạo nên những biến cố không ai lường trước.
+          </p>
+        </ReferencePanel>
       </section>
 
       <section className="paper-surface">
@@ -171,40 +142,23 @@ function Index() {
             Lần theo từng chương
           </h2>
         </div>
-        <ul>
+        <ul className="reference-chapters">
           {sitePages.map((page, index) => (
-            <li key={page.to} className={index % 2 === 0 ? "paper-surface" : "bg-panel"}>
-              <Link
-                to={page.to}
-                className="group mx-auto grid max-w-7xl items-center gap-8 px-5 py-10 md:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1fr)] md:gap-12 lg:px-10 lg:py-14"
+            <li key={page.to}>
+              <ReferencePanel
+                layout={index % 3 === 0 ? "vertical" : index % 3 === 1 ? "horizontal" : "center"}
+                image={page.image}
+                alt={page.alt}
+                title={page.label}
+                label={`Chương ${page.order}`}
               >
-                <span className="font-display text-3xl text-primary md:vertical-slip">
-                  {page.order}
-                </span>
-                <HangingScroll
-                  src={page.image}
-                  alt={page.alt}
-                  shape="square"
-                  ornament={index % 3 === 0 ? "octagon" : index % 3 === 1 ? "antique" : "lobed"}
-                  className="mx-auto w-full max-w-[17rem] sm:max-w-xs"
-                />
-                <div className="min-w-0 pb-4">
-                  <p className="label-caps">Chương {page.order}</p>
-                  <h3 className="mt-4 font-display text-4xl leading-tight font-medium text-foreground transition-colors group-hover:text-primary sm:text-5xl">
-                    {page.label}
-                  </h3>
-                  <p className="mt-5 max-w-md text-sm leading-[1.9] text-muted-foreground">
-                    {page.blurb}
-                  </p>
-                  <span className="mt-7 inline-flex items-center gap-3 border-b border-primary/50 pb-2 text-sm text-primary">
-                    Đọc chương{" "}
-                    <ArrowRight
-                      className="size-4 transition-transform group-hover:translate-x-1"
-                      aria-hidden
-                    />
-                  </span>
+                <p>{page.blurb}</p>
+                <div className="reference-actions">
+                  <Link to={page.to}>
+                    Đọc chương <ArrowRight className="size-4" aria-hidden />
+                  </Link>
                 </div>
-              </Link>
+              </ReferencePanel>
             </li>
           ))}
         </ul>

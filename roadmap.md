@@ -1,4 +1,4 @@
 # Công việc
-- [x] Áp dụng hai mẫu mới cho trang chủ, khung tranh, đầu trang và chân trang.
-- [x] Đồng bộ sáu trang nội dung với mảng giấy sáng, nền mực và khung sách cổ.
-- [x] Kiểm tra toàn bộ trang trên máy tính và điện thoại.
+- [x] Dựng bố cục tranh trung tâm, khung đứng xuyên mảng và cột giấy dọc theo ảnh mẫu.
+- [x] Áp dụng các bố cục mẫu cho trang chủ và sáu chương, giữ nguyên nội dung.
+- [x] Kiểm tra từng bố cục và liên kết trên máy tính, điện thoại.

@@ -262,3 +262,323 @@ body {
     transition-duration: 0s !important;
   }
 }
+
+/* Fixed composition axes follow the supplied art boards, with a stacked mobile variant. */
+.reference-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 510px;
+  background: var(--background);
+}
+.reference-texture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.12;
+}
+.reference-heading {
+  position: relative;
+  z-index: 2;
+}
+.reference-heading h1,
+.reference-heading h2 {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  line-height: 1.12;
+  font-weight: 500;
+}
+.reference-label {
+  margin-bottom: 1rem;
+  font-size: 0.72rem;
+  color: var(--primary);
+}
+.reference-copy {
+  position: relative;
+  z-index: 2;
+  font-size: 0.85rem;
+  line-height: 1.9;
+  color: var(--muted-foreground);
+}
+.reference-floral,
+.reference-court {
+  position: absolute;
+  pointer-events: none;
+  object-fit: contain;
+}
+.reference-floral {
+  right: 1.5%;
+  top: 3%;
+  width: 24%;
+  height: 46%;
+  object-position: right top;
+}
+.reference-court {
+  bottom: 0;
+  left: 0;
+  width: 30%;
+  height: 40%;
+  object-position: left bottom;
+}
+.reference-center .reference-heading {
+  position: absolute;
+  top: 9%;
+  left: 5%;
+  width: 26%;
+  color: var(--gold-soft);
+}
+.reference-center .reference-painting {
+  position: absolute;
+  width: 33%;
+  max-width: 360px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.reference-center .reference-copy {
+  position: absolute;
+  right: 5%;
+  bottom: 9%;
+  width: 25%;
+}
+.reference-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  font-size: 0.8rem;
+}
+.reference-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--primary);
+  padding-bottom: 0.4rem;
+  color: var(--primary);
+}
+.reference-horizontal::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 46%;
+  background: var(--paper);
+  z-index: -1;
+}
+.reference-horizontal .reference-painting {
+  position: absolute;
+  width: 28%;
+  max-width: 300px;
+  top: 9%;
+  left: 10%;
+}
+.reference-horizontal .reference-heading {
+  position: absolute;
+  top: 10%;
+  left: 46%;
+  width: 46%;
+  color: var(--paper-ink);
+}
+.reference-horizontal .reference-copy {
+  position: absolute;
+  top: 61%;
+  left: 46%;
+  width: 31%;
+}
+.reference-horizontal .reference-floral {
+  top: auto;
+  bottom: 2%;
+  width: 20%;
+  height: 43%;
+}
+.reference-horizontal .reference-court {
+  display: none;
+}
+.reference-vertical::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 26%;
+  width: 29%;
+  background: var(--paper);
+  z-index: -1;
+}
+.reference-vertical .reference-heading {
+  position: absolute;
+  left: 29%;
+  top: 9%;
+  width: 22%;
+  color: var(--paper-ink);
+}
+.reference-vertical .reference-heading h1,
+.reference-vertical .reference-heading h2 {
+  font-size: 2rem;
+}
+.reference-vertical .reference-copy {
+  position: absolute;
+  left: 29%;
+  bottom: 9%;
+  width: 22%;
+  color: var(--paper-ink);
+}
+.reference-vertical .reference-painting {
+  position: absolute;
+  width: 36%;
+  max-width: 370px;
+  left: 58%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.reference-vertical .reference-floral {
+  top: 0;
+  left: -2%;
+  right: auto;
+  width: 26%;
+  height: 43%;
+  transform: scaleX(-1);
+}
+.reference-vertical .reference-court {
+  width: 26%;
+  height: 37%;
+}
+.reference-section {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+}
+.reference-section-margin {
+  background: var(--background);
+  color: var(--gold-soft);
+  padding: 2rem 0.8rem;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  text-align: center;
+}
+.reference-section-page {
+  min-width: 0;
+  padding: 2.5rem 2.5rem 3rem;
+}
+.reference-chapters {
+  display: grid;
+  gap: 1px;
+  background: var(--border);
+}
+.reference-chapters .reference-panel {
+  min-height: 440px;
+}
+.reference-chapters .reference-heading h2 {
+  font-size: 2.25rem;
+}
+@media (min-width: 1500px) {
+  .reference-panel {
+    min-height: 580px;
+  }
+}
+@media (max-width: 767px) {
+  .reference-panel,
+  .reference-chapters .reference-panel {
+    min-height: 0;
+    padding: 2rem 1.25rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+  .reference-center .reference-heading,
+  .reference-horizontal .reference-heading,
+  .reference-vertical .reference-heading,
+  .reference-center .reference-copy,
+  .reference-horizontal .reference-copy,
+  .reference-vertical .reference-copy {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    width: 100%;
+  }
+  .reference-heading h1,
+  .reference-heading h2 {
+    font-size: 2rem;
+  }
+  .reference-center .reference-painting,
+  .reference-horizontal .reference-painting,
+  .reference-vertical .reference-painting {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 66%;
+    max-width: 260px;
+    transform: none;
+    margin: 0 auto;
+  }
+  .reference-horizontal::before {
+    inset: 0 0 42%;
+  }
+  .reference-vertical::before {
+    left: 0;
+    width: 52%;
+  }
+  .reference-vertical .reference-heading {
+    width: 100%;
+    max-width: 290px;
+  }
+  .reference-vertical .reference-copy {
+    background: var(--paper);
+    padding: 1rem;
+  }
+  .reference-center .reference-floral {
+    width: 31%;
+    height: 28%;
+    top: 24%;
+    right: -3%;
+    opacity: 0.85;
+  }
+  .reference-center .reference-court {
+    width: 29%;
+    height: 25%;
+    bottom: 28%;
+    left: -2%;
+  }
+  .reference-horizontal .reference-floral {
+    width: 27%;
+    height: 30%;
+    bottom: 22%;
+    right: -2%;
+  }
+  .reference-vertical .reference-floral,
+  .reference-vertical .reference-court {
+    display: none;
+  }
+  .reference-section {
+    grid-template-columns: 2.8rem minmax(0, 1fr);
+  }
+  .reference-section-margin {
+    padding: 2rem 0.5rem;
+    font-size: 1.25rem;
+  }
+  .reference-section-page {
+    padding: 2rem 1rem;
+  }
+}
+/* Keep the paper fields as clean as the references and mobile titles fully legible. */
+.reference-horizontal .reference-texture {
+  clip-path: inset(54% 0 0);
+}
+.reference-vertical .reference-texture {
+  clip-path: polygon(0 0, 26% 0, 26% 100%, 0 100%, 0 0, 55% 0, 100% 0, 100% 100%, 55% 100%, 55% 0);
+}
+@media (max-width: 767px) {
+  .reference-vertical .reference-heading {
+    background: var(--paper);
+    padding: 1rem;
+    max-width: none;
+  }
+  .reference-horizontal .reference-copy {
+    background: var(--background);
+    padding: 1rem;
+  }
+  .reference-vertical .reference-texture {
+    clip-path: inset(0 0 0 52%);
+  }
+}
