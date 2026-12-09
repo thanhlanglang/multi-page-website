@@ -537,7 +537,8 @@ body {
   .reference-center .reference-court {
     width: 29%;
     height: 25%;
-    bottom: 28%;
+    top: 40%;
+    bottom: auto;
     left: -2%;
   }
   .reference-horizontal .reference-floral {

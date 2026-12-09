@@ -5,35 +5,33 @@ import tileStory from "@/assets/tile-story.jpg";
 import tilePower from "@/assets/tile-power.jpg";
 import tileRules from "@/assets/tile-rules.jpg";
 
-// The content pages in reading order. Header, footer, home tiles and prev/next all read this list.
+// One public reading order drives navigation, covers, and previous/next links.
 export const sitePages = [
   {
     to: "/dinh-huong",
     order: "01",
-    label: "Định hướng",
-    title: "Định hướng phát triển",
+    label: "Giới thiệu",
+    title: "Giới thiệu sân chơi",
     blurb:
-      "Roleplay cung triều kết hợp trinh thám, phá án và đấu trí — tầm nhìn chung, hướng đi dài hạn và mô hình vận hành.",
+      "Bối cảnh của sảnh đặt tại triều Đại Hòa – một vương triều giả tưởng hoàn toàn do BQT gầy dựng, gọt giũa và điều chỉnh.",
     image: tilePalace,
     alt: "Tranh lụa cổ vẽ cung điện ẩn hiện trong sương",
   },
   {
     to: "/nguoi-choi",
     order: "02",
-    label: "Người chơi",
-    title: "Đăng ký nhân vật và phân nhóm người chơi",
-    blurb:
-      "Hai loại form đăng ký, hai nhóm người chơi: chính tuyến theo vụ án và người chơi thường tự do sinh hoạt.",
+    label: "Quy định chung",
+    title: "Quy định chung tại Phủ Hách Hòa",
+    blurb: "Giữ thái độ tôn trọng và chừng mực trên mọi mặt trận.",
     image: tileCourt,
     alt: "Tranh lụa cổ vẽ các phi tần và cung nhân trong điện",
   },
   {
     to: "/manh-moi",
     order: "03",
-    label: "Manh mối",
-    title: "Manh mối ẩn và hệ thống điều tra",
-    blurb:
-      "Cách quản trị viên phân bổ dữ kiện, điều phối các cuộc gặp, và cách người chơi chủ động điều tra, tìm tâm phúc.",
+    label: "Bài đăng",
+    title: "Quy định về bài đăng",
+    blurb: "Giới hạn độ lệch thời gian khi mở bài; cấm trùng lặp khung thời gian của một nhân vật.",
     image: tileClue,
     alt: "Tranh lụa cổ vẽ cung nhân cầm đèn lồng trên hành lang đêm",
   },
@@ -41,29 +39,29 @@ export const sitePages = [
     to: "/cot-truyen",
     order: "04",
     label: "Cốt truyện",
-    title: "Cốt truyện khởi đầu và cấu trúc vụ án",
+    title: "Plot công khai",
     blurb:
-      "Bi kịch diệt môn A gia, những ân oán hậu cung và thế đấu trí giữa tuyến điều tra với tuyến che giấu sự thật.",
+      "Thiên hạ chia rồi lại hợp, hợp rồi lại tan, xưa nay vốn chẳng có vương triều nào trường tồn cùng nhật nguyệt.",
     image: tileStory,
     alt: "Tranh lụa cổ vẽ hoàng hậu một mình trong điện vắng",
   },
   {
     to: "/quyen-luc",
     order: "05",
-    label: "Quyền lực",
-    title: "Quyền lực, phẩm cấp và thẻ nhiệm vụ",
+    label: "Cung thất",
+    title: "Cung thất",
     blurb:
-      "Thăng phẩm, giáng phẩm theo diễn biến vụ án, giới hạn quyền lực của từng thân phận và các thẻ đặc quyền.",
+      "Nội đình là nơi ở của Hoàng thất và các phi tần. Nội đình chia thành hai hướng tả - hữu và một vị trí trung tâm, gọi Trung viên, Tả viên và Hữu viên.",
     image: tilePower,
     alt: "Tranh lụa cổ vẽ hoàng đế trên ngai và bá quan chầu",
   },
   {
     to: "/van-hanh",
     order: "06",
-    label: "Vận hành",
-    title: "Website nhiệm vụ và nguyên tắc vận hành",
+    label: "Tài liệu",
+    title: "Tài liệu tham chiếu",
     blurb:
-      "Trung tâm quản lý nhân vật, nhiệm vụ, tiến độ vụ án và những nguyên tắc kiểm soát quyền hạn trong roleplay.",
+      "Hậu cung · Quan chế · Hoàng thất · Gia tộc · Hôn sự · Điều tra · Tiền tệ · Bổng lộc · Chính Giác Cung.",
     image: tileRules,
     alt: "Tranh lụa cổ vẽ án thư với cuộn sách, bút lông và ấn triện",
   },
@@ -71,5 +69,4 @@ export const sitePages = [
 
 export type SitePage = (typeof sitePages)[number];
 export type SitePath = SitePage["to"];
-
 export const SITE_NAME = "Phủ Hách Hòa";

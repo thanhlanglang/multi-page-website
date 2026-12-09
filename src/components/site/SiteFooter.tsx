@@ -10,9 +10,10 @@ export function SiteFooter() {
             {SITE_NAME}
           </p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            Roleplay cung triều kết hợp trinh thám, phá án và đấu trí giữa các tuyến nhân vật.
+            Bối cảnh của sảnh đặt tại triều Đại Hòa – một vương triều giả tưởng hoàn toàn do BQT gầy
+            dựng.
           </p>
-          <p className="label-caps mt-6">Bản sơ bộ 1</p>
+          <p className="label-caps mt-6">Triều Đại Hòa</p>
         </div>
         <ul className="grid grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-3">
           {sitePages.map((page) => (

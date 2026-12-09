@@ -13,7 +13,7 @@ export function SiteHeader() {
         </Link>
         <nav
           aria-label="Điều hướng chính"
-          className="-mx-5 flex gap-6 overflow-x-auto px-5 pb-1 lg:mx-0 lg:gap-8 lg:overflow-visible lg:px-0 lg:pb-0"
+          className="-mx-5 flex gap-6 overflow-x-auto px-5 pb-1 lg:mx-0 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0"
         >
           {sitePages.map((page) => (
             <Link

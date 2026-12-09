@@ -73,6 +73,45 @@ export function DocPage({ to, sections }: { to: SitePath; sections: DocSection[]
                       </p>
                     ),
                   )}
+                  {section.links ? (
+                    <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+                      {section.links.map((link) => (
+                        <li key={link.label} className="border-b border-primary/30 pb-4">
+                          <a
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-start justify-between gap-3 text-foreground transition-colors hover:text-primary"
+                          >
+                            <span>{link.label}</span>
+                            <ArrowRight className="mt-1 size-4 shrink-0" aria-hidden />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {section.images?.map((image) => (
+                    <figure key={image.src} className="mt-10">
+                      <a
+                        href={image.src}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Mở sơ đồ cung thất"
+                      >
+                        <img
+                          src={image.src}
+                          alt={image.alt}
+                          width={1418}
+                          height={591}
+                          loading="lazy"
+                          className="h-auto w-full border border-primary/30"
+                        />
+                      </a>
+                      <figcaption className="mt-3 text-center text-sm text-muted-foreground">
+                        {image.caption}
+                      </figcaption>
+                    </figure>
+                  ))}
                 </div>
               </div>
             </div>

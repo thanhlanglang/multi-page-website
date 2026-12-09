@@ -1,14 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { DocPage } from "@/components/site/DocPage";
 import { section02 } from "@/content/section02";
+import { sitePages } from "@/lib/pages";
 import { pageHead } from "@/lib/seo";
 
+const page = sitePages[1];
 export const Route = createFileRoute("/nguoi-choi")({
-  head: () =>
-    pageHead(
-      "Đăng ký nhân vật và phân nhóm người chơi",
-      "Hai nhóm người chơi của Phủ Hách Hòa: chính tuyến trực tiếp theo vụ án và người chơi thường tự do sinh hoạt, cùng nhiệm vụ ẩn.",
-    ),
+  head: () => pageHead(page.title, page.blurb),
   component: Page,
 });
 

@@ -9,9 +9,9 @@ import { ReferencePanel } from "@/components/site/ReferencePanel";
 import { SectionLabel } from "@/components/site/SectionLabel";
 import { sitePages } from "@/lib/pages";
 
-const TITLE = "Phủ Hách Hòa — Roleplay cung triều, trinh thám và đấu trí";
+const TITLE = "Phủ Hách Hòa — Triều Đại Hòa";
 const DESCRIPTION =
-  "Định hướng xây dựng cốt truyện, cơ chế vận hành, hệ thống phá án và tương tác giữa người chơi của Phủ Hách Hòa.";
+  "Giới thiệu Phủ Hách Hòa: bối cảnh triều Đại Hòa, quy định chung, quy định bài đăng, plot công khai, cung thất và tài liệu tham chiếu.";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -29,22 +29,22 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-// The three strands the project weaves together, in the document's own terms.
+// Short verbatim excerpts from the new public plot, not the superseded draft.
 const PILLARS = [
   {
     order: "01",
-    name: "Cung đình",
-    text: "Tự do nhập vai, xây dựng quan hệ hậu cung, tranh sủng, tranh quyền và phát triển câu chuyện cá nhân.",
+    name: "Đại Hòa",
+    text: "Từ đống tro tàn ấy, Vương Việt xưng đế, dựng nên Đại Hòa, mở ra một trang sử mới.",
   },
   {
     order: "02",
-    name: "Phá án",
-    text: "Một hệ thống vụ án xuyên suốt, liên kết với nhau qua những bí mật trong quá khứ và ân oán gia tộc.",
+    name: "Trường An",
+    text: "Trái ngược với lầm than chốn biên thùy, kinh thành Trường An vẫn chìm trong gấm vóc và đèn hoa.",
   },
   {
     order: "03",
-    name: "Đấu trí",
-    text: "Tuyến điều tra đối đầu tuyến che giấu sự thật; mỗi nhân vật đều có thể là một mắt xích quan trọng.",
+    name: "A gia",
+    text: "Mối họa ấy bắt nguồn từ ngọn lửa năm xưa của A gia. Tàn tro đã nguội nhưng oán hận thì chưa từng tắt.",
   },
 ] as const;
 
@@ -57,13 +57,13 @@ function Index() {
           image={tileStory}
           alt="Tranh lụa cổ vẽ hoàng hậu một mình trong điện vắng"
           title="Phủ Hách Hòa"
-          label="Tổng kết & phát triển ý tưởng · Bản sơ bộ 1"
+          label="Giới thiệu sân chơi · Triều Đại Hòa"
           priority
           heading="h1"
         >
           <p>
-            Định hướng xây dựng cốt truyện, cơ chế vận hành, hệ thống phá án và tương tác giữa người
-            chơi.
+            Tại đây, nhân sĩ có thể trực tiếp tham gia điều tra hoặc bất chợt nhận ra mình đang đứng
+            ngay ngã ba của một vụ án lớn.
           </p>
           <div className="reference-actions">
             <Link to="/dinh-huong">
@@ -80,16 +80,15 @@ function Index() {
           layout="horizontal"
           image={scrollPalace}
           alt="Tranh cổ vẽ phi tần và quan lại trong ngự hoa viên"
-          title="Cung triều & phá án"
-          label="Phủ Hách Hòa · Cung triều"
+          title="Triều Đại Hòa"
+          label="Phủ Hách Hòa · Plot công khai"
         >
           <p>
-            Phủ Hách Hòa sẽ được xây dựng theo mô hình roleplay cung triều kết hợp trinh thám, phá
-            án và đấu trí giữa các tuyến nhân vật.
+            Thiên hạ chia rồi lại hợp, hợp rồi lại tan, xưa nay vốn chẳng có vương triều nào trường
+            tồn cùng nhật nguyệt.
           </p>
           <p className="mt-4">
-            Mỗi người đều có câu chuyện riêng, nhưng những câu chuyện ấy có thể giao nhau tại một
-            thời điểm nhất định và tạo nên những biến cố không ai lường trước.
+            Ở nơi đầu sóng ngọn gió này, trung thần và nghịch tặc chỉ cách nhau một ý niệm.
           </p>
         </ReferencePanel>
       </section>
@@ -127,9 +126,9 @@ function Index() {
             slip="Phủ Hách Hòa"
             seal={["Hách", "Hòa"]}
           >
-            <SectionLabel en="Chiếu thư" vi="Bản sơ bộ 1" />
+            <SectionLabel en="Phủ Hách Hòa" vi="Triều Đại Hòa" />
             <h2 className="mt-4 font-display text-3xl font-medium text-foreground sm:text-4xl">
-              Cung đình · Phá án · Đấu trí
+              Giới thiệu sân chơi
             </h2>
           </EdictScroll>
         </div>
@@ -137,9 +136,9 @@ function Index() {
 
       <section id="muc-luc" className="scroll-mt-24">
         <div className="paper-surface px-5 py-12 text-center lg:py-16">
-          <p className="label-caps">Mục lục · Sáu chương</p>
+          <p className="label-caps">Phủ Hách Hòa · Thông tin chung</p>
           <h2 className="mt-4 font-display text-4xl font-medium text-foreground sm:text-5xl">
-            Lần theo từng chương
+            Mục lục
           </h2>
         </div>
         <ul className="reference-chapters">
@@ -165,9 +164,8 @@ function Index() {
         <div className="paper-surface px-5 py-16 lg:py-20">
           <HandScroll className="mx-auto max-w-5xl">
             <p className="px-6 py-10 text-center font-display text-2xl leading-relaxed text-foreground italic sm:px-14 sm:text-3xl">
-              Người điều tra phải tìm cách bóc tách sự thật, hung thủ phải tìm cách bảo vệ bí mật,
-              nhân chứng phải lựa chọn giữa việc nói ra và tiếp tục im lặng, còn những người nắm giữ
-              quyền lực phải quyết định sự thật nào được phép tồn tại.
+              Thật giả lẫn lộn sau từng lớp rèm châu, giữa chốn đế đô phồn hoa này, liệu có ai sẽ
+              vẹn toàn bước ra khỏi cuộc phân tranh?
             </p>
           </HandScroll>
         </div>
