@@ -302,6 +302,10 @@ body {
   font-size: 0.72rem;
   color: var(--primary);
 }
+.reference-horizontal .reference-heading .reference-label,
+.reference-vertical .reference-heading .reference-label {
+  color: var(--paper-accent);
+}
 .reference-copy {
   position: relative;
   z-index: 2;
