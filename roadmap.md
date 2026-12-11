@@ -1,4 +1,4 @@
 # Công việc
-- [x] Kết hợp nền rồng, kiểu chữ và bố cục tranh từ web gửi kèm, giữ nội dung hiện tại.
-- [x] Đưa mục lục thẻ sách ngang và tranh cuộn vào giao diện dùng chung.
-- [x] Kiểm tra bảy trang, điều hướng và hiển thị máy tính/điện thoại.
+- [x] Sửa font tiếng Việt và căn chỉnh tiêu đề, chữ trên các nền sáng/tối.
+- [x] Đổi nhãn dọc thành từ nguyên vẹn xếp xuống, bỏ chữ mô tả xoay và bị cắt trong mục lục.
+- [x] Kiểm tra bảy trang và mục lục trên máy tính, điện thoại.

@@ -8,6 +8,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource-variable/noto-serif";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -76,15 +77,10 @@
   --color-seal: var(--seal);
   --color-paper: var(--paper);
   --color-paper-ink: var(--paper-ink);
-  --font-display: "Cormorant Garamond", "Noto Serif", Georgia, serif;
-  --font-sans: "Noto Serif", Georgia, "Times New Roman", serif;
-  --font-theme-display: "PHH Display", "Cormorant Garamond", "Noto Serif", serif;
+  --font-display: "Noto Serif Variable", Georgia, serif;
+  --font-sans: "Noto Serif Variable", Georgia, "Times New Roman", serif;
+  --font-theme-display: var(--font-display);
   --font-calligraphy: "PHH Calligraphy", serif;
-}
-@font-face {
-  font-family: "PHH Display";
-  src: url("/__l5e/assets-v1/5a2ec71f-6c3f-4512-aa37-c6bfc2dcb7b9/theme-display.woff") format("woff");
-  font-display: swap;
 }
 @font-face {
   font-family: "PHH Calligraphy";
@@ -251,7 +247,9 @@
   background: linear-gradient(to bottom, var(--paper) 0 52%, var(--background) 52% 100%);
 }
 .vertical-slip {
-  writing-mode: vertical-rl;
+  writing-mode: horizontal-tb;
+  text-align: center;
+  word-break: normal;
 }
 .book-paper {
   background: var(--paper);
@@ -307,8 +305,11 @@ body {
 .reference-heading h2 {
   font-family: var(--font-display);
   font-size: 2.5rem;
-  line-height: 1.12;
+  line-height: 1.4;
   font-weight: 500;
+  text-wrap: pretty;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 .reference-label {
   margin-bottom: 1rem;
@@ -656,14 +657,14 @@ body::after {
 .theme-home-title h1 {
   font-family: var(--font-theme-display);
   font-size: 88px;
-  line-height: 0.98;
+  line-height: 1.2;
   font-weight: 400;
   color: var(--gold-soft);
   margin: 24px 0;
 }
 .theme-home-title h1 span { display: block; }
-.theme-home-title h1 span:first-child { margin-left: 60px; }
-.theme-home-title h1 span:last-child { margin-left: 32px; color: var(--primary); }
+.theme-home-title h1 span:first-child { margin-left: 0; }
+.theme-home-title h1 span:last-child { margin-left: 0; color: var(--primary); }
 .theme-home-intro { max-width: 360px; font-size: 12px; line-height: 1.9; color: var(--muted-foreground); }
 .theme-home-gallery { position: relative; height: 360px; }
 .theme-book {
@@ -714,19 +715,19 @@ body::after {
 }
 .theme-shelf-strip::before { content: ""; position: absolute; inset: 26% 0 30%; background: var(--secondary); }
 .theme-shelf-strip::after { content: ""; position: absolute; inset: 70% 0 0; background: var(--paper-card); border-top: 1px solid var(--border); }
-.theme-shelf-strip li { position: relative; z-index: 1; flex: 0 0 176px; }
+.theme-shelf-strip li { position: relative; z-index: 1; flex: 0 0 282px; }
 .theme-shelf-link { position: absolute; inset: 0; display: block; }
 .theme-shelf-book { position: absolute; left: 0; width: 108px; padding: 12px 8px 16px; background: var(--paper); color: var(--paper-ink); display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: var(--frame-shadow); transition: transform 0.3s ease; }
 .shelf-hang .theme-shelf-book { top: 0; height: 310px; }
 .shelf-rise .theme-shelf-book { bottom: 0; height: 310px; }
 .theme-shelf-link:hover .theme-shelf-book, .theme-shelf-link:focus-visible .theme-shelf-book { transform: translateY(-6px); }
-.theme-shelf-tag { writing-mode: vertical-rl; background: var(--paper-card); border: 1px solid var(--border); padding: 10px; height: 120px; font-size: 16px; }
+.theme-shelf-tag { background: var(--paper-card); border: 1px solid var(--border); padding: 10px 6px; width: 88px; height: 120px; display: grid; place-items: center; font-size: 15px; }
 .theme-shelf-book img { width: 100%; aspect-ratio: 1; object-fit: cover; filter: grayscale(0.7); }
 .theme-shelf-foot { text-align: center; font-size: 11px; line-height: 1.6; margin-top: auto; }
 .theme-shelf-foot b { display: block; font-weight: 500; }
 .shelf-rise .theme-shelf-book img { order: -1; }
-.theme-shelf-aside { position: absolute; top: 148px; left: 118px; width: 52px; height: 180px; overflow: hidden; writing-mode: vertical-rl; font-size: 10px; line-height: 1.9; padding: 8px; border-inline: 1px solid var(--border); color: var(--foreground); }
-.theme-edict { position: relative; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 38px; gap: 38px; min-height: 340px; align-items: center; color: var(--foreground); }
+.theme-shelf-aside { position: absolute; top: 140px; left: 122px; width: 146px; font-size: 12px; line-height: 1.8; padding: 6px; border-top: 1px solid var(--border); color: var(--foreground); background: var(--secondary); }
+.theme-edict { position: relative; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 76px; gap: 30px; min-height: 340px; align-items: center; color: var(--foreground); }
 .theme-edict-painting { position: relative; height: 310px; }
 .theme-edict-image { width: 100%; height: 100%; object-fit: cover; clip-path: polygon(0 14%, 12% 16%, 24% 19%, 36% 17%, 48% 10%, 60% 4%, 72% 0, 86% 1%, 100% 3%, 100% 100%, 0 100%); }
 .theme-edict-roller { position: absolute; right: -3px; top: 3%; bottom: -8px; width: 5px; background: var(--primary); border-inline: 1px solid var(--background); }
@@ -736,7 +737,9 @@ body::after {
 .theme-edict-copy { min-width: 0; padding-block: 32px; }
 .theme-edict-copy h2 { font-family: var(--font-display); }
 .theme-edict-seal { display: inline-block; margin-top: 24px; padding: 6px 10px; border: 3px double var(--seal); color: var(--seal); font-size: 15px; transform: rotate(-4deg); }
-.theme-edict-slip { writing-mode: vertical-rl; align-self: stretch; text-align: center; border-left: 1px solid var(--border); padding-left: 14px; color: var(--primary); font-size: 16px; }
+.theme-edict-slip { align-self: stretch; display: grid; place-items: center; border-left: 1px solid var(--border); padding-left: 12px; color: var(--primary); font-size: 15px; }
+.word-column { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; writing-mode: horizontal-tb; line-height: 1.6; }
+.word-column > span { display: block; white-space: nowrap; }
 @media (min-width: 1500px) { .theme-home { min-height: 560px; } }
 @media (max-width: 959px) {
   .theme-home { gap: 24px; padding: 40px 32px 64px; }
@@ -752,7 +755,7 @@ body::after {
   .theme-home { grid-template-columns: minmax(0, 1fr); padding: 32px 24px 40px; gap: 36px; }
   .theme-home-title { padding-left: 22px; }
   .theme-han { left: 16px; font-size: 22px; }
-  .theme-home-title h1 { display: flex; flex-wrap: wrap; gap: 8px; font-size: 56px; margin-block: 20px; }
+  .theme-home-title h1 { display: flex; flex-wrap: wrap; gap: 8px; font-size: 40px; line-height: 1.5; margin-block: 16px; }
   .theme-home-title h1 span { display: inline; margin: 0 !important; }
   .theme-home-intro { font-size: 12px; }
   .theme-home-gallery { height: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }

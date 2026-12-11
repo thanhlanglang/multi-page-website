@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { WordColumn } from "./WordColumn";
 
 // The reference's horizontal hand scroll on a light page, with a dark title margin.
 export function EdictScroll({
@@ -35,7 +36,7 @@ export function EdictScroll({
           {children}
           <span aria-hidden className="theme-edict-seal">{seal[0]}<br />{seal[1]}</span>
         </div>
-        <p className="theme-edict-slip">{slip}</p>
+        <p className="theme-edict-slip"><WordColumn text={slip} /></p>
     </div>
   );
 }

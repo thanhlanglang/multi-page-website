@@ -42,3 +42,5 @@ use the editor.
 - ReferencePanel supplies center, horizontal-crossing and vertical-column compositions for home and chapter covers. Why: shared composition axes reproduce the supplied reference boards without duplicating page positioning.
 - Adapt uploaded compiled websites into native shared presentation components; never execute their bundled app or import their routes, demo state, or business data. Why: reuse the visual theme without replacing approved content or the existing router.
 - ThemeHome and ChapterShelf derive all reading links and chapter labels from sitePages. Why: the imported book-card compositions must retain the existing public reading order.
+- WordColumn renders stacked labels as whitespace-delimited upright spans, while long descriptions use normal horizontal paragraphs. Why: vertical compositions stay readable without clipped or rotated Vietnamese words.
+- Use the bundled Vietnamese-capable variable serif for all Latin display and body text; reserve the imported calligraphy font for CJK decoration. Why: avoids mixed glyph metrics and missing Vietnamese diacritics from subset display fonts.

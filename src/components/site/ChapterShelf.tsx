@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { sitePages } from "@/lib/pages";
+import { WordColumn } from "./WordColumn";
 
 export function ChapterShelf() {
   return (
@@ -14,7 +15,7 @@ export function ChapterShelf() {
             <li key={page.to} className={i % 3 === 2 ? "shelf-rise" : "shelf-hang"}>
               <Link to={page.to} className="theme-shelf-link">
                 <div className="theme-shelf-book">
-                  <span className="theme-shelf-tag">{page.label}</span>
+                  <span className="theme-shelf-tag"><WordColumn text={page.label} /></span>
                   <img src={page.image} alt={page.alt} width={180} height={180} loading="lazy" />
                   <span className="theme-shelf-foot"><b>Chương {page.order}</b>{page.label}</span>
                 </div>
