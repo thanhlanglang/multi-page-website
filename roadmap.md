@@ -1,4 +1,4 @@
 # Công việc
-- [x] Đối chiếu hai tài liệu mới và quy ước công khai trong file biên soạn.
-- [x] Thay nội dung cũ, cập nhật mục lục và giữ nguyên giao diện; các tài liệu được dẫn giữ liên kết gốc thay vì nhập bản nháp.
-- [x] Kiểm tra nguyên văn năm phần công khai, sơ đồ, 22 liên kết nguồn, các giới hạn trong quy định và cả bảy trang trên máy tính, điện thoại.
+- [x] Kết hợp nền rồng, kiểu chữ và bố cục tranh từ web gửi kèm, giữ nội dung hiện tại.
+- [x] Đưa mục lục thẻ sách ngang và tranh cuộn vào giao diện dùng chung.
+- [x] Kiểm tra bảy trang, điều hướng và hiển thị máy tính/điện thoại.

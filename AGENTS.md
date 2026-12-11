@@ -40,3 +40,5 @@ use the editor.
 - Paintings render through `HangingScroll` with antique, octagonal or lobed windows; text uses `BookFrame`, and horizontal painting scrolls use `EdictScroll`. Why: shared framing keeps every chapter consistent with the reference.
 
 - ReferencePanel supplies center, horizontal-crossing and vertical-column compositions for home and chapter covers. Why: shared composition axes reproduce the supplied reference boards without duplicating page positioning.
+- Adapt uploaded compiled websites into native shared presentation components; never execute their bundled app or import their routes, demo state, or business data. Why: reuse the visual theme without replacing approved content or the existing router.
+- ThemeHome and ChapterShelf derive all reading links and chapter labels from sitePages. Why: the imported book-card compositions must retain the existing public reading order.

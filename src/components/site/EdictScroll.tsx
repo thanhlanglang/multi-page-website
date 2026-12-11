@@ -19,34 +19,23 @@ export function EdictScroll({
   children: ReactNode;
 }) {
   return (
-    <div className="grid md:grid-cols-[5rem_minmax(0,1fr)] lg:grid-cols-[7rem_minmax(0,1fr)]">
-      <div className="flex items-center justify-between gap-5 bg-ink px-6 py-5 text-primary md:flex-col md:justify-center md:px-4 md:py-10">
-        <p className="font-display text-2xl md:vertical-slip md:text-3xl">{slip}</p>
-        <span aria-hidden className="border border-seal px-2 py-1 font-display text-seal">
-          {seal.join("")}
-        </span>
-      </div>
-      <div className="paper-surface min-w-0 px-6 py-8 sm:px-10 lg:px-14 lg:py-12">
-        <div className="max-w-3xl">{children}</div>
-        <div className="relative mt-8 border-y border-primary/40 py-1.5">
+    <div className="theme-edict">
+        <div className="theme-edict-painting">
           <img
             src={image}
             alt={alt}
             width={width}
             height={height}
             loading="lazy"
-            className="aspect-[2.8/1] w-full object-cover sm:aspect-[3.5/1]"
+            className="theme-edict-image"
           />
-          <div
-            aria-hidden
-            className="absolute -top-2 -bottom-2 -left-1 w-2 border-y-8 border-primary bg-secondary"
-          />
-          <div
-            aria-hidden
-            className="absolute -top-2 -right-1 -bottom-2 w-2 border-y-8 border-primary bg-secondary"
-          />
+          <div aria-hidden className="theme-edict-roller" />
         </div>
-      </div>
+        <div className="theme-edict-copy">
+          {children}
+          <span aria-hidden className="theme-edict-seal">{seal[0]}<br />{seal[1]}</span>
+        </div>
+        <p className="theme-edict-slip">{slip}</p>
     </div>
   );
 }

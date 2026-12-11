@@ -1,13 +1,12 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
 import scrollPalace from "@/assets/scroll-palace.jpg";
-import tileStory from "@/assets/tile-story.jpg";
 import { EdictScroll } from "@/components/site/EdictScroll";
 import { BookFrame } from "@/components/site/BookFrame";
 import { HandScroll } from "@/components/site/HandScroll";
 import { ReferencePanel } from "@/components/site/ReferencePanel";
 import { SectionLabel } from "@/components/site/SectionLabel";
-import { sitePages } from "@/lib/pages";
+import { ThemeHome } from "@/components/site/ThemeHome";
+import { ChapterShelf } from "@/components/site/ChapterShelf";
 
 const TITLE = "Phủ Hách Hòa — Triều Đại Hòa";
 const DESCRIPTION =
@@ -51,30 +50,7 @@ const PILLARS = [
 function Index() {
   return (
     <>
-      <section>
-        <ReferencePanel
-          layout="center"
-          image={tileStory}
-          alt="Tranh lụa cổ vẽ hoàng hậu một mình trong điện vắng"
-          title="Phủ Hách Hòa"
-          label="Giới thiệu sân chơi · Triều Đại Hòa"
-          priority
-          heading="h1"
-        >
-          <p>
-            Tại đây, nhân sĩ có thể trực tiếp tham gia điều tra hoặc bất chợt nhận ra mình đang đứng
-            ngay ngã ba của một vụ án lớn.
-          </p>
-          <div className="reference-actions">
-            <Link to="/dinh-huong">
-              Bắt đầu đọc <ArrowRight className="size-4" aria-hidden />
-            </Link>
-            <Link to="/" hash="muc-luc">
-              Xem mục lục
-            </Link>
-          </div>
-        </ReferencePanel>
-      </section>
+      <ThemeHome />
       <section>
         <ReferencePanel
           layout="horizontal"
@@ -134,33 +110,8 @@ function Index() {
         </div>
       </section>
 
-      <section id="muc-luc" className="scroll-mt-24">
-        <div className="paper-surface px-5 py-12 text-center lg:py-16">
-          <p className="label-caps">Phủ Hách Hòa · Thông tin chung</p>
-          <h2 className="mt-4 font-display text-4xl font-medium text-foreground sm:text-5xl">
-            Mục lục
-          </h2>
-        </div>
-        <ul className="reference-chapters">
-          {sitePages.map((page, index) => (
-            <li key={page.to}>
-              <ReferencePanel
-                layout={index % 3 === 0 ? "vertical" : index % 3 === 1 ? "horizontal" : "center"}
-                image={page.image}
-                alt={page.alt}
-                title={page.label}
-                label={`Chương ${page.order}`}
-              >
-                <p>{page.blurb}</p>
-                <div className="reference-actions">
-                  <Link to={page.to}>
-                    Đọc chương <ArrowRight className="size-4" aria-hidden />
-                  </Link>
-                </div>
-              </ReferencePanel>
-            </li>
-          ))}
-        </ul>
+      <ChapterShelf />
+      <section>
         <div className="paper-surface px-5 py-16 lg:py-20">
           <HandScroll className="mx-auto max-w-5xl">
             <p className="px-6 py-10 text-center font-display text-2xl leading-relaxed text-foreground italic sm:px-14 sm:text-3xl">

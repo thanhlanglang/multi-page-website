@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "../components/site/SiteHeader";
 import { SiteFooter } from "../components/site/SiteFooter";
+import dragonTheme from "@/assets/theme-dragon-night.jpg.asset.json";
 
 const SITE_TITLE = "Phủ Hách Hòa — Triều Đại Hòa";
 const SITE_DESCRIPTION =
@@ -121,6 +122,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <img src={dragonTheme.url} alt="" aria-hidden className="theme-dragon-background" />
         {children}
         <Scripts />
       </body>
